@@ -1,20 +1,24 @@
 /**
- * Portfolio — Main Frontend JavaScript
- * Pure static build (Vercel). No backend API calls.
+ * Portfolio — Main Frontend JavaScript (Redesigned)
  *
- * Features:
- *  1. Navbar scroll effect
- *  2. Animated stat counters
- *  3. Scroll reveal (IntersectionObserver)
- *  4. Showreel — two-stage lazy loader (proximity load + viewport play/pause)
- *  5. Portfolio grid render from static data
- *  6. Featured preview lazy loading; supporting clips load on request
+ * Skills used:
+ *   gsap-core       → tweens, matchMedia, prefers-reduced-motion
+ *   gsap-timeline   → orchestrated hero entrance, section sequences
+ *   gsap-scrolltrigger → scroll-driven reveals, pinning, scrub
+ *   gsap-performance → compositor-only properties, cleanup
+ *
+ * Features preserved:
+ *   1. Navbar scroll effect
+ *   2. Animated stat counters
+ *   3. Scroll reveal (now GSAP-powered)
+ *   4. Showreel lazy loader (two-stage)
+ *   5. Portfolio grid render from static data
+ *   6. Featured preview lazy loading
  */
 
 /* ═══════════════════════════════════════════════════════════
    STATIC PORTFOLIO DATA
    Source of truth for the static Vercel deployment.
-   Edit this array to add/remove/reorder portfolio pieces.
 ═══════════════════════════════════════════════════════════ */
 const PORTFOLIO_VIDEOS = [
   {
@@ -110,113 +114,430 @@ const PORTFOLIO_VIDEOS = [
   }
 ];
 
-const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
 /* ═══════════════════════════════════════════
    BOOT
 ═══════════════════════════════════════════ */
 document.addEventListener('DOMContentLoaded', () => {
   initNavScroll();
-  initStatsCounter();
-  initScrollReveal();
-  initShowreelLazyLoad();  // showreel-specific two-stage loader
-  renderPortfolioGrid();   // render cards from static data, then observe
+  initShowreelLazyLoad();
+  renderPortfolioGrid();
+
+  // GSAP: wait for scripts to load, then initialize
+  if (typeof gsap !== 'undefined') {
+    gsap.registerPlugin(ScrollTrigger);
+    initGSAP();
+  } else {
+    // Fallback: use CSS-based reveals if GSAP fails to load
+    initCSSFallback();
+  }
 });
 
 /* ═══════════════════════════════════════════
-   2. NAVBAR SCROLL EFFECT
+   GSAP INITIALIZATION
+   Uses gsap.matchMedia() per gsap-core skill
+   for responsive and reduced-motion handling
+═══════════════════════════════════════════ */
+function initGSAP() {
+  const mm = gsap.matchMedia();
+
+  // ── Full motion experience ──
+  mm.add('(prefers-reduced-motion: no-preference)', () => {
+    initHeroTimeline();
+    initScrollReveals();
+    initStatsCounter(true);
+    initSectionAnimations();
+    initMarqueeGSAP();
+
+    // Cleanup on media change (per gsap-core: context auto-reverts)
+    return () => {};
+  });
+
+  // ── Reduced motion: no animation, just show content ──
+  mm.add('(prefers-reduced-motion: reduce)', () => {
+    // Make everything visible immediately
+    gsap.set('.hero-eyebrow, .hero-headline, .hero-right, .hero-center, .hero-chips, .hero-stats', {
+      visibility: 'visible',
+      opacity: 1
+    });
+    gsap.set('.r', { opacity: 1, y: 0 });
+    initStatsCounter(false);
+  });
+}
+
+/* ═══════════════════════════════════════════
+   HERO ENTRANCE TIMELINE
+   Per gsap-timeline: one orchestrated sequence,
+   not scattered CSS keyframes.
+   Per gsap-performance: only transform + opacity
+═══════════════════════════════════════════ */
+function initHeroTimeline() {
+  const tl = gsap.timeline({
+    defaults: {
+      ease: 'power3.out',
+      duration: 1
+    }
+  });
+
+  // Eyebrow: line draws in, text fades
+  tl.set('.hero-eyebrow', { visibility: 'visible' })
+    .from('.hero-eyebrow-line', {
+      scaleX: 0,
+      transformOrigin: 'left center',
+      duration: 0.6
+    })
+    .from('.hero-eyebrow-text', {
+      opacity: 0,
+      x: -10,
+      duration: 0.5
+    }, '<0.2')
+
+    // Headline: "Creative" outline slides in
+    .set('.hero-headline', { visibility: 'visible' })
+    .from('.headline-creative', {
+      opacity: 0,
+      x: -60,
+      duration: 0.9
+    }, '-=0.3')
+
+    // "Director" slides in
+    .from('.headline-director', {
+      opacity: 0,
+      x: -60,
+      duration: 0.9
+    }, '-=0.5')
+
+    // Hero image fades in from below
+    .set('.hero-center', { visibility: 'visible' })
+    .from('.hero-center', {
+      opacity: 0,
+      y: 40,
+      duration: 1.2,
+      ease: 'power2.out'
+    }, '-=0.7')
+
+    // Right side: name and tagline
+    .set('.hero-right', { visibility: 'visible' })
+    .from('.hero-intro', {
+      opacity: 0,
+      y: 16,
+      duration: 0.6
+    }, '-=0.8')
+    .from('.hero-name', {
+      opacity: 0,
+      y: 20,
+      duration: 0.7
+    }, '-=0.5')
+    .from('.hero-tagline-right', {
+      opacity: 0,
+      y: 12,
+      duration: 0.6
+    }, '-=0.3')
+    .from('.hero-work-link', {
+      opacity: 0,
+      y: 10,
+      duration: 0.5
+    }, '-=0.2')
+
+    // Bottom elements
+    .set('.hero-chips', { visibility: 'visible' })
+    .from('.hero-chips', {
+      opacity: 0,
+      y: 16,
+      duration: 0.6
+    }, '-=0.3')
+    .set('.hero-stats', { visibility: 'visible' })
+    .from('.hero-stats', {
+      opacity: 0,
+      y: 16,
+      duration: 0.6
+    }, '-=0.4');
+}
+
+/* ═══════════════════════════════════════════
+   SCROLL REVEALS
+   Per gsap-scrolltrigger: trigger on scroll,
+   stagger children, use toggleActions.
+   Per gsap-performance: only y + opacity.
+═══════════════════════════════════════════ */
+function initScrollReveals() {
+  // Reveal all .r elements with ScrollTrigger
+  const revealElements = document.querySelectorAll('.r');
+
+  revealElements.forEach((el) => {
+    // Calculate delay from d1/d2/d3/d4 classes
+    let delay = 0;
+    if (el.classList.contains('d1')) delay = 0.1;
+    else if (el.classList.contains('d2')) delay = 0.2;
+    else if (el.classList.contains('d3')) delay = 0.3;
+    else if (el.classList.contains('d4')) delay = 0.4;
+
+    gsap.fromTo(el,
+      { opacity: 0, y: 24 },
+      {
+        opacity: 1,
+        y: 0,
+        duration: 0.8,
+        delay: delay,
+        ease: 'power2.out',
+        scrollTrigger: {
+          trigger: el,
+          start: 'top 88%',
+          toggleActions: 'play none none none',
+          once: true
+        }
+      }
+    );
+  });
+}
+
+/* ═══════════════════════════════════════════
+   SECTION ANIMATIONS
+   Per gsap-scrolltrigger: section-specific
+   scroll-triggered animation sequences
+═══════════════════════════════════════════ */
+function initSectionAnimations() {
+  // Impact statement: staggered line reveals
+  const impactStatement = document.querySelector('.impact-statement');
+  if (impactStatement) {
+    ScrollTrigger.create({
+      trigger: impactStatement,
+      start: 'top 80%',
+      onEnter: () => impactStatement.classList.add('on'),
+      onLeaveBack: () => impactStatement.classList.remove('on')
+    });
+  }
+
+  // About section: parallax ghost text
+  const aboutGhost = document.querySelector('.about-ghost');
+  if (aboutGhost) {
+    gsap.to(aboutGhost, {
+      x: -80,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: '#about',
+        start: 'top bottom',
+        end: 'bottom top',
+        scrub: 1.5
+      }
+    });
+  }
+
+  // Process steps: stagger entrance
+  const steps = gsap.utils.toArray('.step');
+  if (steps.length) {
+    gsap.from(steps, {
+      y: 30,
+      opacity: 0,
+      duration: 0.6,
+      stagger: 0.15,
+      ease: 'power2.out',
+      scrollTrigger: {
+        trigger: '.proc-grid',
+        start: 'top 85%',
+        toggleActions: 'play none none none',
+        once: true
+      }
+    });
+  }
+
+  // Niche cards: stagger entrance
+  const niches = gsap.utils.toArray('.nc');
+  if (niches.length) {
+    gsap.from(niches, {
+      y: 20,
+      opacity: 0,
+      duration: 0.5,
+      stagger: 0.1,
+      ease: 'power2.out',
+      scrollTrigger: {
+        trigger: '.nc-grid',
+        start: 'top 85%',
+        toggleActions: 'play none none none',
+        once: true
+      }
+    });
+  }
+
+  // CTA section: scale entrance
+  const ctaIn = document.querySelector('.cta-in');
+  if (ctaIn) {
+    gsap.from(ctaIn, {
+      y: 40,
+      opacity: 0,
+      scale: 0.97,
+      duration: 1,
+      ease: 'power2.out',
+      scrollTrigger: {
+        trigger: '.cta-sec',
+        start: 'top 80%',
+        toggleActions: 'play none none none',
+        once: true
+      }
+    });
+  }
+
+  // Portfolio cards: stagger reveal
+  const vidCards = gsap.utils.toArray('.vid-card');
+  if (vidCards.length) {
+    gsap.from(vidCards, {
+      y: 30,
+      opacity: 0,
+      duration: 0.6,
+      stagger: 0.08,
+      ease: 'power2.out',
+      scrollTrigger: {
+        trigger: '#portfolio-grid',
+        start: 'top 90%',
+        toggleActions: 'play none none none',
+        once: true
+      }
+    });
+  }
+}
+
+/* ═══════════════════════════════════════════
+   MARQUEE — GSAP-powered
+   Per gsap-performance: replaces CSS animation
+   with GSAP for better performance control
+═══════════════════════════════════════════ */
+function initMarqueeGSAP() {
+  const track = document.querySelector('.mq-track');
+  if (!track) return;
+
+  // Stop CSS animation
+  track.style.animation = 'none';
+
+  // Get the total width of one set of items
+  const totalWidth = track.scrollWidth / 2;
+
+  gsap.to(track, {
+    x: -totalWidth,
+    duration: 40,
+    ease: 'none',
+    repeat: -1,
+    modifiers: {
+      x: gsap.utils.unitize(x => parseFloat(x) % totalWidth)
+    }
+  });
+}
+
+/* ═══════════════════════════════════════════
+   NAVBAR SCROLL EFFECT
 ═══════════════════════════════════════════ */
 function initNavScroll() {
   const nav = document.getElementById('nav');
   if (!nav) return;
-  window.addEventListener('scroll', () => {
-    nav.classList.toggle('scrolled', window.scrollY > 50);
-  }, { passive: true });
+
+  // Use ScrollTrigger if available, otherwise fallback
+  if (typeof ScrollTrigger !== 'undefined') {
+    ScrollTrigger.create({
+      start: 50,
+      onUpdate: (self) => {
+        nav.classList.toggle('scrolled', self.scroll() > 50);
+      }
+    });
+  } else {
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 50);
+    }, { passive: true });
+  }
 }
 
 /* ═══════════════════════════════════════════
-   3. ANIMATED STAT COUNTERS
+   ANIMATED STAT COUNTERS
+   animate: true = GSAP-powered, false = instant
 ═══════════════════════════════════════════ */
-function initStatsCounter() {
+function initStatsCounter(animate) {
   const counters = document.querySelectorAll('.stat-number');
   if (!counters.length) return;
 
-  if (prefersReducedMotion) {
+  if (!animate) {
     counters.forEach(el => {
       el.textContent = `${el.getAttribute('data-target')}+`;
     });
     return;
   }
 
-  const observer = new IntersectionObserver((entries, obs) => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-      const el     = entry.target;
-      const target = parseInt(el.getAttribute('data-target'), 10) || 0;
-      let current  = 0;
-      const steps  = 60;
-      const inc    = target / steps;
-      const timer  = setInterval(() => {
-        current += inc;
-        if (current >= target) {
-          el.textContent = target + '+';
-          clearInterval(timer);
-        } else {
-          el.textContent = Math.ceil(current);
-        }
-      }, 1400 / steps);
-      obs.unobserve(el);
-    });
-  }, { threshold: 0.2 });
+  counters.forEach(el => {
+    const target = parseInt(el.getAttribute('data-target'), 10) || 0;
+    const counter = { val: 0 };
 
-  counters.forEach(c => observer.observe(c));
+    ScrollTrigger.create({
+      trigger: el,
+      start: 'top 90%',
+      once: true,
+      onEnter: () => {
+        gsap.to(counter, {
+          val: target,
+          duration: 1.5,
+          ease: 'power2.out',
+          onUpdate: () => {
+            el.textContent = Math.ceil(counter.val);
+          },
+          onComplete: () => {
+            el.textContent = target + '+';
+          }
+        });
+      }
+    });
+  });
 }
 
 /* ═══════════════════════════════════════════
-   4. SCROLL REVEAL
+   CSS FALLBACK (no GSAP)
 ═══════════════════════════════════════════ */
-function initScrollReveal() {
-  const els = document.querySelectorAll('.r');
-  if (!els.length) return;
+function initCSSFallback() {
+  // Make hero elements visible
+  document.querySelectorAll('.hero-eyebrow, .hero-headline, .hero-right, .hero-center, .hero-chips, .hero-stats')
+    .forEach(el => {
+      el.style.visibility = 'visible';
+      el.style.opacity = '1';
+    });
 
+  // Standard IntersectionObserver reveal
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
         entry.target.classList.add('on');
-      } else {
-        // Only the impact statement re-animates on re-entry
-        if (entry.target.classList.contains('impact-statement')) {
-          entry.target.classList.remove('on');
-        }
       }
     });
   }, { threshold: 0.15 });
 
-  els.forEach(el => observer.observe(el));
+  document.querySelectorAll('.r').forEach(el => observer.observe(el));
+
+  // Stats
+  initStatsCounter(true);
+
+  // Impact statement
+  const impactObs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('on');
+      } else if (entry.target.classList.contains('impact-statement')) {
+        entry.target.classList.remove('on');
+      }
+    });
+  }, { threshold: 0.15 });
+
+  const statement = document.querySelector('.impact-statement');
+  if (statement) impactObs.observe(statement);
 }
 
 /* ═══════════════════════════════════════════
-   5. SHOWREEL — TWO-STAGE LAZY LOADER
-   The showreel sits in section#services, near
-   the top but below the fold. We:
-     Stage 1 (proximity): load src when 600px away
-     Stage 2 (viewport):  play when ≥10% visible,
-                          pause when scrolled out
-   Once loaded, source is NEVER removed.
+   SHOWREEL — TWO-STAGE LAZY LOADER
 ═══════════════════════════════════════════ */
 function initShowreelLazyLoad() {
   const video = document.querySelector('.impact-video[data-src]');
   if (!video) return;
 
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (prefersReducedMotion) video.controls = true;
 
   let loaded = false;
 
-  // Stage 1 — Proximity: load when 600px away (showreel is near fold)
   const loadObserver = new IntersectionObserver((entries, obs) => {
     if (entries[0].isIntersecting && !loaded) {
       loaded = true;
-      // Fade in from dark placeholder once data is ready
       video.addEventListener('loadeddata', () => {
         video.classList.add('loaded');
       }, { once: true });
@@ -231,17 +552,12 @@ function initShowreelLazyLoad() {
     }
   }, { rootMargin: '600px 0px' });
 
-  // Stage 2 — Viewport: play / pause based on visibility
   const playObserver = new IntersectionObserver((entries) => {
     if (entries[0].isIntersecting && !prefersReducedMotion) {
-      // Only attempt play after src is assigned
       if (video.src) {
         playVideo(video);
       } else {
-        // Wait for canplay then play
-        video.addEventListener('canplay', () => {
-          playVideo(video);
-        }, { once: true });
+        video.addEventListener('canplay', () => playVideo(video), { once: true });
       }
     } else {
       video.pause();
@@ -253,7 +569,7 @@ function initShowreelLazyLoad() {
 }
 
 /* ═══════════════════════════════════════════
-   6. PORTFOLIO GRID — RENDER + OBSERVE
+   PORTFOLIO GRID — RENDER + OBSERVE
 ═══════════════════════════════════════════ */
 function renderPortfolioGrid() {
   const grid = document.getElementById('portfolio-grid');
@@ -261,7 +577,6 @@ function renderPortfolioGrid() {
   const count = document.getElementById('work-count');
   if (!grid) return;
 
-  // Clear skeleton placeholders
   grid.innerHTML = '';
   if (featuredWork) featuredWork.innerHTML = '';
 
@@ -273,7 +588,6 @@ function renderPortfolioGrid() {
 
   if (count) count.textContent = `${PORTFOLIO_VIDEOS.length} selected works`;
 
-  // Begin observing cards for lazy-load + playback
   initVideoObservers();
 }
 
@@ -286,7 +600,6 @@ function buildCard(item, index) {
   const num   = String(index).padStart(2, '0');
   const ratio = item.aspectRatio || 'ratio-wide';
 
-  // Poster: real image if provided, otherwise gradient placeholder
   const poster = item.posterUrl
     ? `<img src="${esc(item.posterUrl)}" alt="${esc(item.title)}" class="vid-poster" loading="lazy" decoding="async">`
     : `<div class="poster-placeholder">
@@ -349,40 +662,26 @@ function buildCard(item, index) {
 }
 
 /* ═══════════════════════════════════════════
-   7. TWO-STAGE VIDEO OBSERVER ENGINE
-   Stage 1 — Proximity (rootMargin: 350px):
-     Read data-src → assign video.src → call load()
-     Mark with dataset.loaded = '1'
-     Unobserve immediately (load happens once)
-   Stage 2 — Viewport (threshold: 25%):
-     isIntersecting + src exists → play()
-     not intersecting → pause()
-   Source is NEVER removed after loading.
+   TWO-STAGE VIDEO OBSERVER ENGINE
 ═══════════════════════════════════════════ */
 function initVideoObservers() {
   const videos = document.querySelectorAll('.featured-card .vid-el[data-src]');
   if (!videos.length) return;
 
-  /* Stage 1 — Proximity loader */
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   const proximityObserver = new IntersectionObserver((entries, obs) => {
     entries.forEach(entry => {
       if (!entry.isIntersecting) return;
-      const video = entry.target;
-
-      loadVideo(video);
-      obs.unobserve(video);
+      loadVideo(entry.target);
+      obs.unobserve(entry.target);
     });
-  }, {
-    rootMargin: '350px 0px',
-    threshold: 0
-  });
+  }, { rootMargin: '350px 0px', threshold: 0 });
 
-  /* Stage 2 — Viewport playback controller */
   const playbackObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       const video = entry.target;
       if (entry.isIntersecting) {
-        // Only play after src has been assigned
         if (!prefersReducedMotion && video.src && video.src !== window.location.href) {
           playVideo(video);
         }
@@ -390,9 +689,7 @@ function initVideoObservers() {
         if (!video.paused) video.pause();
       }
     });
-  }, {
-    threshold: 0.25
-  });
+  }, { threshold: 0.25 });
 
   videos.forEach(video => {
     proximityObserver.observe(video);
