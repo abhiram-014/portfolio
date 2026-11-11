@@ -55,18 +55,31 @@
   ══════════════════════════════════════════════ -->
   <header>
     <nav id="nav" aria-label="Main navigation">
-      <a href="#" class="nav-logo">STORY BY ABHI</a>
+      <a href="#" class="nav-logo">
+        <span class="nav-divider" aria-hidden="true"></span>
+        <span class="nav-brand">STORY BY<br>ABHI</span>
+      </a>
       <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
         <span class="nav-toggle-bar"></span>
         <span class="nav-toggle-bar"></span>
       </button>
       <ul class="nav-links">
-        <li><a href="#hero">Home</a></li>
-        <li><a href="#work">Work</a></li>
-        <li><a href="#services">Services</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#contact">Contact</a></li>
+        <li><a href="#hero">HOME</a></li>
+        <li class="nav-sep" aria-hidden="true">|</li>
+        <li><a href="#work">WORK</a></li>
+        <li class="nav-sep" aria-hidden="true">|</li>
+        <li><a href="#services">SERVICES</a></li>
+        <li class="nav-sep" aria-hidden="true">|</li>
+        <li><a href="#about">ABOUT</a></li>
+        <li class="nav-sep" aria-hidden="true">|</li>
+        <li><a href="#contact">CONTACT</a></li>
       </ul>
+      <div class="nav-actions">
+        <a href="#services" class="nav-btn-showreel">
+          <span class="nav-play-icon" aria-hidden="true">▶</span>
+          <span>SHOWREEL</span>
+        </a>
+      </div>
     </nav>
   </header>
 
@@ -80,52 +93,59 @@
         <div class="hero-glow" aria-hidden="true"></div>
       </div>
 
-      <!-- Layer 3: Central portrait -->
+      <!-- Layer 2: Central low-poly portrait (with clean bottom gradient fade) -->
       <div class="hero-portrait" aria-hidden="true">
         <img
           src="/images/hero/abhi-low-poly.png"
           alt="Abhiram, creative director and video editor — low-poly portrait"
           class="hero-portrait-img"
           width="920"
-          height="920"
+          height="1024"
           fetchpriority="high"
         >
       </div>
 
-      <!-- Layer 4: Main editorial typography -->
-      <div class="hero-title" aria-hidden="true">
+      <!-- Layer 3: Foreground editorial typography (IN FRONT of portrait) -->
+      <div class="hero-title">
         <h1 class="hero-headline-new">
           <span class="hero-word hero-word-creative">CREATIVE</span>
           <span class="hero-word hero-word-director">DIRECTOR</span>
         </h1>
+        <p class="hero-tagline-sub">
+          <span>EDIT</span>
+          <span class="slash" aria-hidden="true">/</span>
+          <span>DESIGN</span>
+          <span class="slash" aria-hidden="true">/</span>
+          <span>DIRECT</span>
+        </p>
       </div>
 
-      <!-- Layer 5: Supporting side text -->
+      <!-- Layer 4: Side labels -->
       <div class="hero-side hero-side-left">
         <span class="hero-side-line">VIDEO EDITOR</span>
-        <span class="hero-side-line">MOTION DESIGNER</span>
+        <span class="hero-side-line">&amp; MOTION DESIGNER</span>
       </div>
 
       <div class="hero-side hero-side-right">
-        <span class="hero-side-line">CRAFTING VISUAL STORIES</span>
-        <span class="hero-side-line">THROUGH MOTION &amp; DESIGN</span>
+        <span class="hero-side-line">CRAFTING</span>
+        <span class="hero-side-line">VISUAL STORIES</span>
       </div>
 
-      <!-- Layer 6: Bottom bar -->
+      <!-- Layer 5: Bottom actions -->
       <div class="hero-bottom">
-        <a href="#services" class="hero-bottom-link hero-showreel-link">
-          <span class="hero-bottom-icon" aria-hidden="true">▶</span>
-          WATCH SHOWREEL
-        </a>
-
-        <div class="hero-scroll-indicator" aria-hidden="true">
-          <div class="hero-scroll-line"></div>
-          <span class="hero-scroll-text">SCROLL</span>
+        <div class="hero-bottom-center">
+          <a href="#services" class="hero-showreel-cta">
+            <span class="hero-play-circle" aria-hidden="true">
+              <svg viewBox="0 0 10 12" width="9" height="11"><path d="M0 0 L10 6 L0 12 Z" fill="currentColor"/></svg>
+            </span>
+            <span class="hero-showreel-label">WATCH SHOWREEL</span>
+          </a>
         </div>
 
-        <span class="hero-bottom-link hero-availability">
-          AVAILABLE FOR CREATIVE PROJECTS
-        </span>
+        <div class="hero-scroll-indicator" aria-hidden="true">
+          <span class="hero-scroll-arrow">↓</span>
+          <span class="hero-scroll-text">SCROLL</span>
+        </div>
       </div>
     </section>
 

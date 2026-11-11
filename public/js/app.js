@@ -156,7 +156,7 @@ function initGSAP() {
   // ── Reduced motion: no animation, just show content ──
   mm.add('(prefers-reduced-motion: reduce)', () => {
     // Make everything visible immediately
-    gsap.set('.hero-bg, .hero-portrait, .hero-word, .hero-side, .hero-bottom', {
+    gsap.set('.hero-bg, .hero-glow, .hero-portrait, .hero-word-creative, .hero-word-director, .hero-tagline-sub, .hero-side, .hero-bottom', {
       visibility: 'visible',
       opacity: 1
     });
@@ -179,38 +179,51 @@ function initHeroTimeline() {
     }
   });
 
-  // Layer 1: Background cinematic fade-in
+  // Layer 1: Background illumination
   tl.from('.hero-bg', {
     opacity: 0,
     duration: 1.2,
     ease: 'power2.inOut'
   })
+  .from('.hero-glow', {
+    scale: 0.85,
+    opacity: 0,
+    duration: 1.3,
+    ease: 'power2.out'
+  }, '<0.1')
 
-  // Layer 3: Central low-poly portrait scale/opacity reveal
+  // Layer 2: Central portrait (fade & slight rise, mask fade is always active)
   .from('.hero-portrait', {
     opacity: 0,
-    y: 50,
-    scale: 0.95,
+    y: 40,
+    scale: 0.96,
     duration: 1.3,
     ease: 'power3.out'
-  }, '-=0.7')
+  }, '-=0.8')
 
-  // Layer 4: Editorial typography behind/around portrait
+  // Layer 3: Foreground typography (IN FRONT of portrait)
   .from('.hero-word-creative', {
     opacity: 0,
-    y: -40,
+    y: 35,
     duration: 1.1,
     ease: 'power3.out'
   }, '-=0.9')
 
   .from('.hero-word-director', {
     opacity: 0,
-    y: 35,
+    y: 30,
     duration: 1.1,
     ease: 'power3.out'
   }, '-=0.8')
 
-  // Layer 5: Supporting side text
+  .from('.hero-tagline-sub', {
+    opacity: 0,
+    y: 16,
+    duration: 0.8,
+    ease: 'power2.out'
+  }, '-=0.6')
+
+  // Layer 4: Symmetrical side labels
   .from('.hero-side-left', {
     opacity: 0,
     x: -25,
@@ -222,7 +235,7 @@ function initHeroTimeline() {
     duration: 0.8
   }, '<')
 
-  // Layer 6: Bottom actions
+  // Layer 5: Bottom CTA & scroll
   .from('.hero-bottom', {
     opacity: 0,
     y: 20,
@@ -487,7 +500,7 @@ function initStatsCounter(animate) {
 ═══════════════════════════════════════════ */
 function initCSSFallback() {
   // Make hero elements visible
-  document.querySelectorAll('.hero-bg, .hero-portrait, .hero-word, .hero-side, .hero-bottom')
+  document.querySelectorAll('.hero-bg, .hero-glow, .hero-portrait, .hero-word, .hero-tagline-sub, .hero-side, .hero-bottom')
     .forEach(el => {
       el.style.visibility = 'visible';
       el.style.opacity = '1';
