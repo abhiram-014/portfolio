@@ -144,6 +144,7 @@ function initGSAP() {
   // ── Full motion experience ──
   mm.add('(prefers-reduced-motion: no-preference)', () => {
     initHeroTimeline();
+    initOrbitAnimation();
     initScrollReveals();
     initStatsCounter(true);
     initSectionAnimations();
@@ -156,7 +157,7 @@ function initGSAP() {
   // ── Reduced motion: no animation, just show content ──
   mm.add('(prefers-reduced-motion: reduce)', () => {
     // Make everything visible immediately
-    gsap.set('.hero-bg, .hero-glow, .hero-portrait, .hero-word-creative, .hero-word-director, .hero-tagline-sub, .hero-side, .hero-bottom', {
+    gsap.set('.hero-bg, .hero-glow, .hero-orbit, .hero-portrait, .hero-word-creative, .hero-word-director, .hero-tagline-sub, .hero-side, .hero-bottom', {
       visibility: 'visible',
       opacity: 1
     });
@@ -191,6 +192,12 @@ function initHeroTimeline() {
     duration: 1.3,
     ease: 'power2.out'
   }, '<0.1')
+  .from('.hero-orbit', {
+    opacity: 0,
+    scale: 0.9,
+    duration: 1.4,
+    ease: 'power2.out'
+  }, '<0.2')
 
   // Layer 2: Central portrait (fade & slight rise, mask fade is always active)
   .from('.hero-portrait', {
@@ -241,6 +248,51 @@ function initHeroTimeline() {
     y: 20,
     duration: 0.8
   }, '-=0.4');
+}
+
+/* ═══════════════════════════════════════════
+   TYPOGRAPHIC ORBIT ANIMATION
+   Concentric circular text rotation:
+   - Outer ring: clockwise (~90s/rev)
+   - Middle ring: anticlockwise (~65s/rev)
+   - Inner ring: clockwise (~45s/rev)
+   Per gsap-performance: only transforms,
+   independent tweens, no layout recalculations
+═══════════════════════════════════════════ */
+function initOrbitAnimation() {
+  const outerRing = document.querySelector('.orbit-ring-outer');
+  const middleRing = document.querySelector('.orbit-ring-middle');
+  const innerRing = document.querySelector('.orbit-ring-inner');
+
+  if (outerRing) {
+    gsap.to(outerRing, {
+      rotation: 360,
+      duration: 90,
+      ease: 'none',
+      repeat: -1,
+      svgOrigin: '500 500'
+    });
+  }
+
+  if (middleRing) {
+    gsap.to(middleRing, {
+      rotation: -360,
+      duration: 65,
+      ease: 'none',
+      repeat: -1,
+      svgOrigin: '500 500'
+    });
+  }
+
+  if (innerRing) {
+    gsap.to(innerRing, {
+      rotation: 360,
+      duration: 45,
+      ease: 'none',
+      repeat: -1,
+      svgOrigin: '500 500'
+    });
+  }
 }
 
 /* ═══════════════════════════════════════════
@@ -500,7 +552,7 @@ function initStatsCounter(animate) {
 ═══════════════════════════════════════════ */
 function initCSSFallback() {
   // Make hero elements visible
-  document.querySelectorAll('.hero-bg, .hero-glow, .hero-portrait, .hero-word, .hero-tagline-sub, .hero-side, .hero-bottom')
+  document.querySelectorAll('.hero-bg, .hero-glow, .hero-orbit, .hero-portrait, .hero-word, .hero-tagline-sub, .hero-side, .hero-bottom')
     .forEach(el => {
       el.style.visibility = 'visible';
       el.style.opacity = '1';

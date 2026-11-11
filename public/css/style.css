@@ -338,6 +338,58 @@ nav.scrolled {
 /* Floating labels — hidden */
 .hero-floats { display: none; }
 
+/* ── Concentric typographic orbit rings ── */
+.hero-orbit {
+  position: absolute;
+  top: 52%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  width: clamp(520px, 50vw, 820px);
+  height: clamp(520px, 50vw, 820px);
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.orbit-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Outer ring — white/grey, subtle opacity */
+.orbit-ring-outer text {
+  font-family: var(--font-primary);
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  fill: rgba(245, 242, 240, 0.45);
+}
+
+/* Middle ring — crimson, medium opacity */
+.orbit-ring-middle text {
+  font-family: var(--font-secondary);
+  font-size: 13px;
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  fill: rgba(227, 38, 54, 0.40);
+}
+
+/* Inner ring — dark red, low opacity */
+.orbit-ring-inner text {
+  font-family: var(--font-primary);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  fill: rgba(180, 20, 32, 0.28);
+}
+
 /* Layer 2: Central low-poly portrait (BEHIND typography, with smooth bottom fade) */
 .hero-portrait {
   position: absolute;
@@ -1719,6 +1771,10 @@ footer {
 
 /* ── 1200px ── */
 @media (max-width: 1200px) {
+  .hero-orbit {
+    width: clamp(480px, 52vw, 750px);
+    height: clamp(480px, 52vw, 750px);
+  }
   .hero-portrait {
     width: clamp(320px, 42vw, 520px);
   }
@@ -1738,6 +1794,14 @@ footer {
 
 /* ── 992px ── */
 @media (max-width: 992px) {
+  .hero-orbit {
+    top: 56%;
+    width: clamp(420px, 55vw, 600px);
+    height: clamp(420px, 55vw, 600px);
+  }
+  .orbit-ring-outer text { font-size: 11.5px; }
+  .orbit-ring-middle text { font-size: 11px; }
+  .orbit-ring-inner text { font-size: 9.5px; }
   .impact-inner {
     grid-template-columns: minmax(0, 1fr);
     gap: 2.5rem;
@@ -1819,6 +1883,14 @@ footer {
 
 /* ── 768px ── */
 @media (max-width: 768px) {
+  .hero-orbit {
+    top: 70%;
+    width: clamp(340px, 82vw, 460px);
+    height: clamp(340px, 82vw, 460px);
+  }
+  .orbit-ring-outer text { font-size: 10px; letter-spacing: 0.14em; }
+  .orbit-ring-middle text { font-size: 9.5px; letter-spacing: 0.1em; }
+  .orbit-ring-inner text { font-size: 8.5px; letter-spacing: 0.12em; }
   nav {
     padding: 1rem var(--pad);
     position: fixed;
@@ -1908,6 +1980,14 @@ footer {
 
 /* ── 480px ── */
 @media (max-width: 480px) {
+  .hero-orbit {
+    top: 68%;
+    width: clamp(290px, 92vw, 360px);
+    height: clamp(290px, 92vw, 360px);
+  }
+  .orbit-ring-outer text { font-size: 8.5px; letter-spacing: 0.12em; }
+  .orbit-ring-middle text { font-size: 8px; letter-spacing: 0.08em; }
+  .orbit-ring-inner text { font-size: 7.5px; letter-spacing: 0.1em; }
   .hero-portrait {
     width: clamp(260px, 92vw, 360px);
     max-height: 72vh;
@@ -1947,6 +2027,14 @@ footer {
 
 /* ── 360px & 320px ── */
 @media (max-width: 360px) {
+  .hero-orbit {
+    top: 68%;
+    width: 270px;
+    height: 270px;
+  }
+  .orbit-ring-outer text { font-size: 7.5px; }
+  .orbit-ring-middle text { font-size: 7px; }
+  .orbit-ring-inner text { font-size: 6.5px; }
   .hero-portrait {
     width: 240px;
     max-height: 68vh;
@@ -1994,6 +2082,7 @@ footer {
   }
   /* GSAP elements that start hidden — make visible */
   .hero-bg,
+  .hero-orbit,
   .hero-portrait,
   .hero-word,
   .hero-side,
