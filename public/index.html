@@ -93,7 +93,13 @@
         <div class="hero-glow" aria-hidden="true"></div>
       </div>
 
-      <!-- Layer 1.5: Six concentric typographic orbit rings (behind portrait) -->
+      <!-- Layer 1.2: Technical editorial grid -->
+      <div class="hero-grid" aria-hidden="true"></div>
+
+      <!-- Layer 1.4: Subtle grunge texture overlay -->
+      <div class="hero-texture" aria-hidden="true"></div>
+
+      <!-- Layer 1.5: Six concentric typographic orbit rings (with portrait & headline exclusion mask) -->
       <div class="hero-orbit" aria-hidden="true">
         <svg class="orbit-svg" viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg">
           <defs>
@@ -103,42 +109,64 @@
             <path id="orbit-path-4" d="M500,500 m-305,0 a305,305 0 1,1 610,0 a305,305 0 1,1 -610,0" fill="none"/>
             <path id="orbit-path-5" d="M500,500 m-250,0 a250,250 0 1,1 500,0 a250,250 0 1,1 -500,0" fill="none"/>
             <path id="orbit-path-6" d="M500,500 m-195,0 a195,195 0 1,1 390,0 a195,195 0 1,1 -390,0" fill="none"/>
+
+            <!-- Soft feather filter for portrait & headline exclusion -->
+            <filter id="exclusion-feather" x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur stdDeviation="16" />
+            </filter>
+
+            <!-- Portrait, Headline & CTA Exclusion Mask -->
+            <mask id="orbit-exclusion-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="1000">
+              <rect x="0" y="0" width="1000" height="1000" fill="white" />
+              <g filter="url(#exclusion-feather)">
+                <!-- Actual portrait silhouette path -->
+                <path d="M409.1,149.1 L364.5,193.0 L345.2,243.0 L376.0,306.2 L376.0,363.9 L413.0,405.5 L299.8,476.4 L275.9,531.8 L229.7,561.8 L173.5,641.9 L148.9,719.7 L148.9,913.7 L850.4,913.7 L850.4,710.4 L814.2,603.4 L785.7,557.2 L715.6,513.3 L690.2,469.4 L594.7,403.2 L617.8,332.4 L603.2,290.8 L639.4,213.0 L604.0,146.8 L526.2,126.0 L466.1,126.0 Z" fill="black" />
+                <!-- Headline exclusion zone -->
+                <rect x="130" y="630" width="740" height="210" rx="30" fill="black" />
+                <!-- CTA exclusion zone -->
+                <rect x="330" y="855" width="340" height="85" rx="42" fill="black" />
+              </g>
+            </mask>
           </defs>
-          <!-- Ring 1 (Outer): Clockwise, soft white / warm grey -->
-          <g class="orbit-ring orbit-ring-1">
-            <text>
-              <textPath href="#orbit-path-1" textLength="2953" lengthAdjust="spacing">CREATIVE · STORYTELLER · EDITOR · DESIGNER · FILMMAKER · MOTION ARTIST · CURIOUS · DISCIPLINED · BUILDER · LEARNER · EXPLORER · ORIGINAL · FOCUSED · PASSIONATE · VISUAL THINKER · OBSERVANT · ANALYTICAL · STORYTELLING · </textPath>
-            </text>
-          </g>
-          <!-- Ring 2: Anticlockwise, muted crimson italic serif -->
-          <g class="orbit-ring orbit-ring-2">
-            <text>
-              <textPath href="#orbit-path-2" textLength="2607" lengthAdjust="spacing">STORYTELLING • VISUAL STORYTELLING • ART DIRECTION • MOTION DESIGN • CONTINUOUS LEARNING • IMAGINATION • CREATIVE THINKING • PROBLEM SOLVER • SELF DRIVEN • EXPERIMENTAL • DETAIL ORIENTED • </textPath>
-            </text>
-          </g>
-          <!-- Ring 3: Clockwise, bright muted red bold sans -->
-          <g class="orbit-ring orbit-ring-3">
-            <text>
-              <textPath href="#orbit-path-3" textLength="2262" lengthAdjust="spacing">EXPERIMENTAL · DETAIL ORIENTED · PROBLEM SOLVER · SELF DRIVEN · ORIGINAL · VISUAL THINKER · DISCIPLINED · CURIOUS · FILMMAKER · MOTION ARTIST · CREATIVE · STORYTELLER · </textPath>
-            </text>
-          </g>
-          <!-- Ring 4: Anticlockwise, dark crimson italic serif -->
-          <g class="orbit-ring orbit-ring-4">
-            <text>
-              <textPath href="#orbit-path-4" textLength="1916" lengthAdjust="spacing">CREATIVE • STORYTELLER • MOTION ARTIST • PASSIONATE • BUILDER • EXPLORER • FOCUSED • IDEAS • MOTION • DESIGN • ART DIRECTION • IMAGINATION • </textPath>
-            </text>
-          </g>
-          <!-- Ring 5: Clockwise, deep red bold sans -->
-          <g class="orbit-ring orbit-ring-5">
-            <text>
-              <textPath href="#orbit-path-5" textLength="1571" lengthAdjust="spacing">VISUAL STORYTELLING · ART DIRECTION · IMAGINATION · CONTINUOUS LEARNING · SELF DRIVEN · PROBLEM SOLVER · CURIOUS · EXPERIMENTAL · </textPath>
-            </text>
-          </g>
-          <!-- Ring 6 (Inner): Anticlockwise, very dark red semi-bold sans -->
-          <g class="orbit-ring orbit-ring-6">
-            <text>
-              <textPath href="#orbit-path-6" textLength="1225" lengthAdjust="spacing">CREATIVE • DISCIPLINED • CURIOUS • ORIGINAL • FOCUSED • OBSERVANT • ANALYTICAL • IDEAS • MOTION • DESIGN • </textPath>
-            </text>
+
+          <!-- Group containing all 6 rings with the exclusion mask applied -->
+          <g mask="url(#orbit-exclusion-mask)">
+            <!-- Ring 1 (Outer): Clockwise, soft white / warm grey -->
+            <g class="orbit-ring orbit-ring-1">
+              <text>
+                <textPath href="#orbit-path-1" textLength="2953" lengthAdjust="spacing">CREATIVE · STORYTELLER · EDITOR · DESIGNER · FILMMAKER · MOTION ARTIST · CURIOUS · DISCIPLINED · BUILDER · LEARNER · EXPLORER · ORIGINAL · FOCUSED · PASSIONATE · VISUAL THINKER · OBSERVANT · ANALYTICAL · STORYTELLING · </textPath>
+              </text>
+            </g>
+            <!-- Ring 2: Anticlockwise, muted crimson italic serif -->
+            <g class="orbit-ring orbit-ring-2">
+              <text>
+                <textPath href="#orbit-path-2" textLength="2607" lengthAdjust="spacing">STORYTELLING • VISUAL STORYTELLING • ART DIRECTION • MOTION DESIGN • CONTINUOUS LEARNING • IMAGINATION • CREATIVE THINKING • PROBLEM SOLVER • SELF DRIVEN • EXPERIMENTAL • DETAIL ORIENTED • </textPath>
+              </text>
+            </g>
+            <!-- Ring 3: Clockwise, bright muted red bold sans -->
+            <g class="orbit-ring orbit-ring-3">
+              <text>
+                <textPath href="#orbit-path-3" textLength="2262" lengthAdjust="spacing">EXPERIMENTAL · DETAIL ORIENTED · PROBLEM SOLVER · SELF DRIVEN · ORIGINAL · VISUAL THINKER · DISCIPLINED · CURIOUS · FILMMAKER · MOTION ARTIST · CREATIVE · STORYTELLER · </textPath>
+              </text>
+            </g>
+            <!-- Ring 4: Anticlockwise, dark crimson italic serif -->
+            <g class="orbit-ring orbit-ring-4">
+              <text>
+                <textPath href="#orbit-path-4" textLength="1916" lengthAdjust="spacing">CREATIVE • STORYTELLER • MOTION ARTIST • PASSIONATE • BUILDER • EXPLORER • FOCUSED • IDEAS • MOTION • DESIGN • ART DIRECTION • IMAGINATION • </textPath>
+              </text>
+            </g>
+            <!-- Ring 5: Clockwise, deep red bold sans -->
+            <g class="orbit-ring orbit-ring-5">
+              <text>
+                <textPath href="#orbit-path-5" textLength="1571" lengthAdjust="spacing">VISUAL STORYTELLING · ART DIRECTION · IMAGINATION · CONTINUOUS LEARNING · SELF DRIVEN · PROBLEM SOLVER · CURIOUS · EXPERIMENTAL · </textPath>
+              </text>
+            </g>
+            <!-- Ring 6 (Inner): Anticlockwise, very dark red semi-bold sans -->
+            <g class="orbit-ring orbit-ring-6">
+              <text>
+                <textPath href="#orbit-path-6" textLength="1225" lengthAdjust="spacing">CREATIVE • DISCIPLINED • CURIOUS • ORIGINAL • FOCUSED • OBSERVANT • ANALYTICAL • IDEAS • MOTION • DESIGN • </textPath>
+              </text>
+            </g>
           </g>
         </svg>
       </div>

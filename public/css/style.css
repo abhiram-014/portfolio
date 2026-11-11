@@ -323,6 +323,33 @@ nav.scrolled {
   pointer-events: none;
 }
 
+/* Layer 1.2: Technical editorial grid */
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background-size: 56px 56px;
+  background-image:
+    linear-gradient(to right, rgba(245, 242, 240, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(227, 38, 54, 0.04) 1px, transparent 1px);
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 50%, black 30%, rgba(0, 0, 0, 0.4) 70%, transparent 95%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 50%, black 30%, rgba(0, 0, 0, 0.4) 70%, transparent 95%);
+}
+
+/* Layer 1.4: Subtle grunge texture overlay */
+.hero-texture {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background-image: url('/images/hero/Texturelabs_Grunge_265L.jpg');
+  background-size: cover;
+  background-position: center;
+  opacity: 0.08;
+  mix-blend-mode: overlay;
+}
+
 /* Dark peripheral vignette and bottom grounding */
 .hero::after {
   content: '';
@@ -491,16 +518,16 @@ nav.scrolled {
   text-shadow: 0 10px 40px rgba(0, 0, 0, 0.65);
 }
 
-/* DIRECTOR — Bright red italic Times New Roman serif immediately beneath CREATIVE */
+/* DIRECTOR — Solid soft-white uppercase Helvetica Bold, matching CREATIVE */
 .hero-word-director {
-  font-family: var(--font-secondary);
-  font-weight: 400;
-  font-style: italic;
-  font-size: clamp(3.8rem, 9.5vw, 9.5rem);
-  letter-spacing: var(--ls-secondary);
-  color: #E32636;
+  font-family: var(--font-primary);
+  font-weight: 700;
+  font-style: normal;
+  font-size: clamp(3.8rem, 9.4vw, 9.4rem);
+  letter-spacing: var(--ls-tight);
+  color: #F5F2F0;
   text-transform: uppercase;
-  margin-top: -0.15em;
+  margin-top: 0.06em;
   text-shadow: 0 10px 40px rgba(0, 0, 0, 0.65);
 }
 
@@ -2135,6 +2162,8 @@ footer {
   }
   /* GSAP elements that start hidden — make visible */
   .hero-bg,
+  .hero-grid,
+  .hero-texture,
   .hero-orbit,
   .hero-portrait,
   .hero-word,

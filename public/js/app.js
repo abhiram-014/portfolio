@@ -157,7 +157,7 @@ function initGSAP() {
   // ── Reduced motion: no animation, just show content ──
   mm.add('(prefers-reduced-motion: reduce)', () => {
     // Make everything visible immediately
-    gsap.set('.hero-bg, .hero-glow, .hero-orbit, .hero-portrait, .hero-word-creative, .hero-word-director, .hero-tagline-sub, .hero-side, .hero-bottom', {
+    gsap.set('.hero-bg, .hero-glow, .hero-grid, .hero-texture, .hero-orbit, .hero-portrait, .hero-word-creative, .hero-word-director, .hero-tagline-sub, .hero-side, .hero-bottom', {
       visibility: 'visible',
       opacity: 1
     });
@@ -180,7 +180,7 @@ function initHeroTimeline() {
     }
   });
 
-  // Layer 1: Background illumination
+  // Layer 1: Background illumination & texture
   tl.from('.hero-bg', {
     opacity: 0,
     duration: 1.2,
@@ -190,6 +190,11 @@ function initHeroTimeline() {
     scale: 0.85,
     opacity: 0,
     duration: 1.3,
+    ease: 'power2.out'
+  }, '<0.1')
+  .from('.hero-grid, .hero-texture', {
+    opacity: 0,
+    duration: 1.2,
     ease: 'power2.out'
   }, '<0.1')
   .from('.hero-orbit', {
@@ -543,7 +548,7 @@ function initStatsCounter(animate) {
 ═══════════════════════════════════════════ */
 function initCSSFallback() {
   // Make hero elements visible
-  document.querySelectorAll('.hero-bg, .hero-glow, .hero-orbit, .hero-portrait, .hero-word, .hero-tagline-sub, .hero-side, .hero-bottom')
+  document.querySelectorAll('.hero-bg, .hero-glow, .hero-grid, .hero-texture, .hero-orbit, .hero-portrait, .hero-word, .hero-tagline-sub, .hero-side, .hero-bottom')
     .forEach(el => {
       el.style.visibility = 'visible';
       el.style.opacity = '1';
