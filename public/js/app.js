@@ -119,6 +119,7 @@ const PORTFOLIO_VIDEOS = [
 ═══════════════════════════════════════════ */
 document.addEventListener('DOMContentLoaded', () => {
   initNavScroll();
+  initMobileNav();
   initShowreelLazyLoad();
   renderPortfolioGrid();
 
@@ -155,7 +156,7 @@ function initGSAP() {
   // ── Reduced motion: no animation, just show content ──
   mm.add('(prefers-reduced-motion: reduce)', () => {
     // Make everything visible immediately
-    gsap.set('.hero-eyebrow, .hero-headline, .hero-right, .hero-center, .hero-chips, .hero-stats', {
+    gsap.set('.hero-bg, .hero-portrait, .hero-word, .hero-side, .hero-bottom', {
       visibility: 'visible',
       opacity: 1
     });
@@ -178,79 +179,55 @@ function initHeroTimeline() {
     }
   });
 
-  // Eyebrow: line draws in, text fades
-  tl.set('.hero-eyebrow', { visibility: 'visible' })
-    .from('.hero-eyebrow-line', {
-      scaleX: 0,
-      transformOrigin: 'left center',
-      duration: 0.6
-    })
-    .from('.hero-eyebrow-text', {
-      opacity: 0,
-      x: -10,
-      duration: 0.5
-    }, '<0.2')
+  // Layer 1: Background cinematic fade-in
+  tl.from('.hero-bg', {
+    opacity: 0,
+    duration: 1.2,
+    ease: 'power2.inOut'
+  })
 
-    // Headline: "Creative" outline slides in
-    .set('.hero-headline', { visibility: 'visible' })
-    .from('.headline-creative', {
-      opacity: 0,
-      x: -60,
-      duration: 0.9
-    }, '-=0.3')
+  // Layer 3: Central low-poly portrait scale/opacity reveal
+  .from('.hero-portrait', {
+    opacity: 0,
+    y: 50,
+    scale: 0.95,
+    duration: 1.3,
+    ease: 'power3.out'
+  }, '-=0.7')
 
-    // "Director" slides in
-    .from('.headline-director', {
-      opacity: 0,
-      x: -60,
-      duration: 0.9
-    }, '-=0.5')
+  // Layer 4: Editorial typography behind/around portrait
+  .from('.hero-word-creative', {
+    opacity: 0,
+    y: -40,
+    duration: 1.1,
+    ease: 'power3.out'
+  }, '-=0.9')
 
-    // Hero image fades in from below
-    .set('.hero-center', { visibility: 'visible' })
-    .from('.hero-center', {
-      opacity: 0,
-      y: 40,
-      duration: 1.2,
-      ease: 'power2.out'
-    }, '-=0.7')
+  .from('.hero-word-director', {
+    opacity: 0,
+    y: 35,
+    duration: 1.1,
+    ease: 'power3.out'
+  }, '-=0.8')
 
-    // Right side: name and tagline
-    .set('.hero-right', { visibility: 'visible' })
-    .from('.hero-intro', {
-      opacity: 0,
-      y: 16,
-      duration: 0.6
-    }, '-=0.8')
-    .from('.hero-name', {
-      opacity: 0,
-      y: 20,
-      duration: 0.7
-    }, '-=0.5')
-    .from('.hero-tagline-right', {
-      opacity: 0,
-      y: 12,
-      duration: 0.6
-    }, '-=0.3')
-    .from('.hero-work-link', {
-      opacity: 0,
-      y: 10,
-      duration: 0.5
-    }, '-=0.2')
+  // Layer 5: Supporting side text
+  .from('.hero-side-left', {
+    opacity: 0,
+    x: -25,
+    duration: 0.8
+  }, '-=0.5')
+  .from('.hero-side-right', {
+    opacity: 0,
+    x: 25,
+    duration: 0.8
+  }, '<')
 
-    // Bottom elements
-    .set('.hero-chips', { visibility: 'visible' })
-    .from('.hero-chips', {
-      opacity: 0,
-      y: 16,
-      duration: 0.6
-    }, '-=0.3')
-    .set('.hero-stats', { visibility: 'visible' })
-    .from('.hero-stats', {
-      opacity: 0,
-      y: 16,
-      duration: 0.6
-    }, '-=0.4');
+  // Layer 6: Bottom actions
+  .from('.hero-bottom', {
+    opacity: 0,
+    y: 20,
+    duration: 0.8
+  }, '-=0.4');
 }
 
 /* ═══════════════════════════════════════════
@@ -422,7 +399,7 @@ function initMarqueeGSAP() {
 }
 
 /* ═══════════════════════════════════════════
-   NAVBAR SCROLL EFFECT
+   NAVBAR & MOBILE NAV
 ═══════════════════════════════════════════ */
 function initNavScroll() {
   const nav = document.getElementById('nav');
@@ -441,6 +418,28 @@ function initNavScroll() {
       nav.classList.toggle('scrolled', window.scrollY > 50);
     }, { passive: true });
   }
+}
+
+function initMobileNav() {
+  const toggle = document.querySelector('.nav-toggle');
+  const navLinks = document.querySelector('.nav-links');
+  if (!toggle || !navLinks) return;
+
+  toggle.addEventListener('click', () => {
+    const isExpanded = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', !isExpanded);
+    navLinks.classList.toggle('active', !isExpanded);
+    document.body.style.overflow = !isExpanded ? 'hidden' : '';
+  });
+
+  // Close menu on link click
+  navLinks.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      toggle.setAttribute('aria-expanded', 'false');
+      navLinks.classList.remove('active');
+      document.body.style.overflow = '';
+    });
+  });
 }
 
 /* ═══════════════════════════════════════════
@@ -488,7 +487,7 @@ function initStatsCounter(animate) {
 ═══════════════════════════════════════════ */
 function initCSSFallback() {
   // Make hero elements visible
-  document.querySelectorAll('.hero-eyebrow, .hero-headline, .hero-right, .hero-center, .hero-chips, .hero-stats')
+  document.querySelectorAll('.hero-bg, .hero-portrait, .hero-word, .hero-side, .hero-bottom')
     .forEach(el => {
       el.style.visibility = 'visible';
       el.style.opacity = '1';

@@ -26,6 +26,11 @@
   <!-- Resource Hints -->
   <link rel="preconnect" href="https://cdnjs.cloudflare.com">
   <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- Google Fonts: Space Grotesk + Playfair Display -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <!-- Font Awesome (icons: Instagram, YouTube, LinkedIn in footer) -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
@@ -33,8 +38,8 @@
   <!-- Stylesheet -->
   <link rel="stylesheet" href="/css/style.css">
 
-  <!-- Preload hero image: LCP asset -->
-  <link rel="preload" as="image" href="/photos/first_page_hero.png" fetchpriority="high">
+  <!-- Preload hero portrait: LCP asset -->
+  <link rel="preload" as="image" href="/images/hero/abhi-low-poly.png" fetchpriority="high">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -55,15 +60,18 @@
   ══════════════════════════════════════════════ -->
   <header>
     <nav id="nav" aria-label="Main navigation">
-      <a href="#" class="nav-logo">Abhiram<span class="dot">.</span></a>
+      <a href="#" class="nav-logo">STORY BY ABHI</a>
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
       <ul class="nav-links">
+        <li><a href="#hero">Home</a></li>
         <li><a href="#work">Work</a></li>
+        <li><a href="#services">Services</a></li>
         <li><a href="#about">About</a></li>
-        <li><a href="#clients">Clients</a></li>
+        <li><a href="#contact">Contact</a></li>
       </ul>
-      <div class="nav-actions">
-        <a href="#contact" class="nav-cta">Let's Work</a>
-      </div>
     </nav>
   </header>
 
@@ -72,72 +80,57 @@
          HERO SECTION
     ══════════════════════════════════════════════ -->
     <section class="hero" id="hero" aria-label="Introduction">
-      <!-- Subtle radial atmosphere -->
-      <div class="hero-bg" aria-hidden="true"></div>
-
-      <!-- Floating labels (hidden in redesign) -->
-      <div class="hero-floats" aria-hidden="true"></div>
-
-      <div class="hero-inner">
-        <!-- Editorial stack: role, title -->
-        <div class="hero-left">
-          <div class="hero-eyebrow">
-            <span class="hero-eyebrow-line"></span>
-            <span class="hero-eyebrow-text">Creative Director &amp; Video Editor</span>
-          </div>
-
-          <h1 class="hero-headline">
-            <span class="headline-creative">Creative</span>
-            <span class="headline-director">
-              Director
-              <span class="dot-sq" aria-hidden="true"></span>
-            </span>
-          </h1>
-        </div>
-
-        <!-- Hero Visual — positioned absolutely on desktop -->
-        <div class="hero-center">
-          <div class="hero-visual-wrap">
-            <img
-              src="/photos/first_page_hero.png"
-              alt="Abhiram, creative director and video editor"
-              class="hero-visual"
-              width="1920"
-              height="1080"
-              fetchpriority="high"
-            >
-          </div>
-        </div>
-
-        <!-- Name and tagline -->
-        <div class="hero-right">
-          <p class="hero-intro">hey, I'm</p>
-          <h2 class="hero-name">Abhiram</h2>
-          <p class="hero-tagline-right">
-            I help <span class="tag-accent">brands</span> turn boring, raw content into <span class="tag-accent">attention.</span>
-          </p>
-          <a href="#work" class="hero-work-link">Explore selected work <span aria-hidden="true">↘</span></a>
-        </div>
-      </div><!-- /hero-inner -->
-
-      <!-- Bottom-left: Chips -->
-      <div class="hero-chips" aria-label="Specializations">
-        <span class="chip"><b>Video</b> Editing</span>
-        <span class="chip"><b>Motion</b> Graphics</span>
-        <span class="chip">Content Strategy</span>
-        <span class="chip">Reels &amp; Short-Form</span>
+      <!-- Layer 1: Cinematic red-black gradient background -->
+      <div class="hero-bg" aria-hidden="true">
+        <div class="hero-glow" aria-hidden="true"></div>
       </div>
 
-      <!-- Bottom-right: Stats -->
-      <div class="hero-stats" aria-label="Quick Highlights">
-        <div>
-          <div class="hs-n stat-number" data-target="150">0</div>
-          <div class="hs-l">PROJECTS</div>
+      <!-- Layer 3: Central portrait -->
+      <div class="hero-portrait" aria-hidden="true">
+        <img
+          src="/images/hero/abhi-low-poly.png"
+          alt="Abhiram, creative director and video editor — low-poly portrait"
+          class="hero-portrait-img"
+          width="920"
+          height="920"
+          fetchpriority="high"
+        >
+      </div>
+
+      <!-- Layer 4: Main editorial typography -->
+      <div class="hero-title" aria-hidden="true">
+        <h1 class="hero-headline-new">
+          <span class="hero-word hero-word-creative">CREATIVE</span>
+          <span class="hero-word hero-word-director">DIRECTOR</span>
+        </h1>
+      </div>
+
+      <!-- Layer 5: Supporting side text -->
+      <div class="hero-side hero-side-left">
+        <span class="hero-side-line">VIDEO EDITOR</span>
+        <span class="hero-side-line">MOTION DESIGNER</span>
+      </div>
+
+      <div class="hero-side hero-side-right">
+        <span class="hero-side-line">CRAFTING VISUAL STORIES</span>
+        <span class="hero-side-line">THROUGH MOTION &amp; DESIGN</span>
+      </div>
+
+      <!-- Layer 6: Bottom bar -->
+      <div class="hero-bottom">
+        <a href="#services" class="hero-bottom-link hero-showreel-link">
+          <span class="hero-bottom-icon" aria-hidden="true">▶</span>
+          WATCH SHOWREEL
+        </a>
+
+        <div class="hero-scroll-indicator" aria-hidden="true">
+          <div class="hero-scroll-line"></div>
+          <span class="hero-scroll-text">SCROLL</span>
         </div>
-        <div>
-          <div class="hs-n stat-number" data-target="2">0</div>
-          <div class="hs-l">YEARS</div>
-        </div>
+
+        <span class="hero-bottom-link hero-availability">
+          AVAILABLE FOR CREATIVE PROJECTS
+        </span>
       </div>
     </section>
 
