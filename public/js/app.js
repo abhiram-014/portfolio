@@ -251,48 +251,39 @@ function initHeroTimeline() {
 }
 
 /* ═══════════════════════════════════════════
-   TYPOGRAPHIC ORBIT ANIMATION
-   Concentric circular text rotation:
-   - Outer ring: clockwise (~90s/rev)
-   - Middle ring: anticlockwise (~65s/rev)
-   - Inner ring: clockwise (~45s/rev)
+   TYPOGRAPHIC ORBIT ANIMATION (SIX CONCENTRIC RINGS)
+   Alternating independent continuous rotations:
+   - Ring 1 (Outer): Clockwise (100s)
+   - Ring 2: Anticlockwise (85s)
+   - Ring 3: Clockwise (70s)
+   - Ring 4: Anticlockwise (60s)
+   - Ring 5: Clockwise (50s)
+   - Ring 6 (Inner): Anticlockwise (40s)
    Per gsap-performance: only transforms,
    independent tweens, no layout recalculations
 ═══════════════════════════════════════════ */
 function initOrbitAnimation() {
-  const outerRing = document.querySelector('.orbit-ring-outer');
-  const middleRing = document.querySelector('.orbit-ring-middle');
-  const innerRing = document.querySelector('.orbit-ring-inner');
+  const rings = [
+    { selector: '.orbit-ring-1', dir: 360, duration: 100 },
+    { selector: '.orbit-ring-2', dir: -360, duration: 85 },
+    { selector: '.orbit-ring-3', dir: 360, duration: 70 },
+    { selector: '.orbit-ring-4', dir: -360, duration: 60 },
+    { selector: '.orbit-ring-5', dir: 360, duration: 50 },
+    { selector: '.orbit-ring-6', dir: -360, duration: 40 }
+  ];
 
-  if (outerRing) {
-    gsap.to(outerRing, {
-      rotation: 360,
-      duration: 90,
-      ease: 'none',
-      repeat: -1,
-      svgOrigin: '500 500'
-    });
-  }
-
-  if (middleRing) {
-    gsap.to(middleRing, {
-      rotation: -360,
-      duration: 65,
-      ease: 'none',
-      repeat: -1,
-      svgOrigin: '500 500'
-    });
-  }
-
-  if (innerRing) {
-    gsap.to(innerRing, {
-      rotation: 360,
-      duration: 45,
-      ease: 'none',
-      repeat: -1,
-      svgOrigin: '500 500'
-    });
-  }
+  rings.forEach(({ selector, dir, duration }) => {
+    const el = document.querySelector(selector);
+    if (el) {
+      gsap.to(el, {
+        rotation: dir,
+        duration: duration,
+        ease: 'none',
+        repeat: -1,
+        svgOrigin: '500 500'
+      });
+    }
+  });
 }
 
 /* ═══════════════════════════════════════════
