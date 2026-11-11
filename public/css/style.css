@@ -146,7 +146,7 @@ nav.scrolled {
 }
 
 .nav-logo {
-  font-family: 'Space Grotesk', var(--font-primary);
+  font-family: var(--font-primary);
   font-weight: 700;
   font-size: 0.75rem;
   letter-spacing: 0.18em;
@@ -207,7 +207,7 @@ nav.scrolled {
   letter-spacing: 0.14em;
   text-transform: uppercase;
   transition: color 0.3s ease;
-  font-family: 'Space Grotesk', var(--font-primary);
+  font-family: var(--font-primary);
 }
 
 .nav-links a:hover,
@@ -354,21 +354,21 @@ nav.scrolled {
 }
 
 .hero-word-creative {
-  font-family: 'Space Grotesk', var(--font-primary);
+  font-family: var(--font-primary);
   font-weight: 700;
   font-size: clamp(4rem, 10vw, 10rem);
-  letter-spacing: -0.04em;
+  letter-spacing: var(--ls-tight);
   color: transparent;
   -webkit-text-stroke: 1.5px rgba(245, 242, 240, 0.2);
   text-transform: uppercase;
 }
 
 .hero-word-director {
-  font-family: 'Playfair Display', var(--font-secondary);
+  font-family: var(--font-secondary);
   font-weight: 400;
   font-style: italic;
   font-size: clamp(3rem, 8vw, 8rem);
-  letter-spacing: -0.02em;
+  letter-spacing: var(--ls-secondary);
   color: rgba(245, 242, 240, 0.88);
   text-transform: uppercase;
   margin-top: -0.1em;
@@ -395,7 +395,7 @@ nav.scrolled {
 }
 
 .hero-side-line {
-  font-family: 'Space Grotesk', var(--font-primary);
+  font-family: var(--font-primary);
   font-size: 0.6rem;
   font-weight: 500;
   letter-spacing: 0.2em;
@@ -418,7 +418,7 @@ nav.scrolled {
 }
 
 .hero-bottom-link {
-  font-family: 'Space Grotesk', var(--font-primary);
+  font-family: var(--font-primary);
   font-size: 0.58rem;
   font-weight: 500;
   letter-spacing: 0.18em;
@@ -460,7 +460,7 @@ nav.scrolled {
 }
 
 .hero-scroll-text {
-  font-family: 'Space Grotesk', var(--font-primary);
+  font-family: var(--font-primary);
   font-size: 0.5rem;
   font-weight: 500;
   letter-spacing: 0.25em;
