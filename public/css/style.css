@@ -302,16 +302,15 @@ nav.scrolled {
   isolation: isolate;
 }
 
-/* Layer 1: Wide black-and-dark-crimson atmospheric background (no blue/purple) */
+/* Layer 1: Wide black-and-dark-crimson atmospheric overlay ABOVE the storm (lets storm clouds & lightning shine through) */
 .hero-bg {
   position: absolute;
   inset: 0;
   z-index: 1;
   background:
-    radial-gradient(ellipse 42% 46% at 18% 52%, rgba(48, 8, 15, 0.32) 0%, rgba(25, 6, 9, 0.14) 55%, transparent 85%),
-    radial-gradient(ellipse 42% 46% at 82% 52%, rgba(48, 8, 15, 0.32) 0%, rgba(25, 6, 9, 0.14) 55%, transparent 85%),
-    radial-gradient(ellipse 88% 60% at 50% 48%, rgba(74, 11, 22, 0.44) 0%, rgba(48, 8, 15, 0.32) 34%, rgba(25, 6, 9, 0.22) 58%, rgba(10, 5, 7, 0.12) 78%, #050505 100%),
-    #050505;
+    radial-gradient(ellipse 42% 46% at 18% 52%, rgba(48, 8, 15, 0.26) 0%, rgba(25, 6, 9, 0.12) 55%, transparent 85%),
+    radial-gradient(ellipse 42% 46% at 82% 52%, rgba(48, 8, 15, 0.26) 0%, rgba(25, 6, 9, 0.12) 55%, transparent 85%),
+    radial-gradient(ellipse 88% 60% at 50% 48%, rgba(74, 11, 22, 0.36) 0%, rgba(48, 8, 15, 0.24) 34%, rgba(25, 6, 9, 0.15) 58%, rgba(10, 5, 7, 0.08) 78%, transparent 100%);
   pointer-events: none;
 }
 

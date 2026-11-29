@@ -14,9 +14,9 @@
     boltDepth: 7,                    // midpoint displacement levels (2^7 = 128 segments)
     roughness: 0.42,
     passes: [                        // drawn in this order with additive blending
-      { width: 16,  color: 'rgb(45,115,255)',  alpha: 0.42, haze: true },
-      { width: 5,   color: 'rgb(178,148,255)', alpha: 0.55 },
-      { width: 1.8, color: 'rgb(255,255,255)', alpha: 1.0 }
+      { width: 16,  color: 'rgb(165,30,45)',   alpha: 0.34, haze: true },
+      { width: 5,   color: 'rgb(235,175,180)', alpha: 0.48 },
+      { width: 1.8, color: 'rgb(245,240,238)', alpha: 0.92 }
     ],
     // [seconds, brightness]: three return-stroke pulses before 0.30 s
     pulses: [[0, 1], [0.035, 1], [0.07, 0.12], [0.095, 0.88], [0.13, 0.85],
@@ -45,8 +45,8 @@
     'uniform vec2 u_res;',
     'uniform float u_time;',
     'uniform vec4 u_flash[4];', // x (aspect units), y (0..1, up), intensity, radius
-    'const vec3 BASE = vec3(0.0235, 0.0275, 0.0510);',   // #06070d
-    'const vec3 INDIGO = vec3(0.1490, 0.1451, 0.2510);', // #262540
+    'const vec3 BASE = vec3(0.0196, 0.0196, 0.0196);',   // #050505
+    'const vec3 INDIGO = vec3(0.2200, 0.0350, 0.0600);', // dark crimson #38090f (replaces cool indigo)
     'float hash(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }',
     'float noise(vec2 p){',
     '  vec2 i = floor(p), f = fract(p); f = f*f*(3.0-2.0*f);',
@@ -86,8 +86,8 @@
     '      vec2 toL = -d / (length(d) + 0.001);',
     '      float rim = clamp(-dot(vec2(gx, gy), toL)*5.0, 0.0, 1.0);',
     '      float lit = (body + rim*d1*0.8) * (1.0 - d3*0.78);',
-    '      vec3 tint = mix(vec3(0.24,0.27,0.68), vec3(0.66,0.64,1.0), fall);',
-    '      col += tint * f.z * fall * (lit*0.78 + 0.05);',
+    '      vec3 tint = mix(vec3(0.48,0.08,0.13), vec3(0.92,0.78,0.78), fall);',
+    '      col += tint * f.z * fall * (lit*0.65 + 0.04);',
     '    }',
     '  }',
     '  vec2 v = uv - vec2(0.5, 0.55);',
@@ -211,7 +211,7 @@
     root.style.cssText = 'position:' + (fullPage ? 'fixed' : 'absolute') +
       ';inset:0;overflow:hidden;pointer-events:none;isolation:isolate;z-index:' +
       (options.zIndex != null ? options.zIndex : (fullPage ? -1 : 0)) +
-      ';background:radial-gradient(ellipse at 50% 20%,#262540 0%,#06070d 75%);';
+      ';background:radial-gradient(ellipse at 50% 45%,#30080F 0%,#0A0507 55%,#050505 85%);';
     var cloudCanvas = doc.createElement('canvas');
     var fxCanvas = doc.createElement('canvas');
     cloudCanvas.style.cssText = fxCanvas.style.cssText =
@@ -235,8 +235,8 @@
     var haze = doc.createElement('canvas');
     var hctx = haze.getContext('2d');
     var HAZE_SCALE = 0.25; // low-res then upscaled = soft edges without costly blur filters
-    var scatterSprite = glowSprite('92,112,255');
-    var impactSprite = glowSprite('200,188,255');
+    var scatterSprite = glowSprite('165,32,48');
+    var impactSprite = glowSprite('235,195,198');
 
     /* ---------- WebGL clouds ---------- */
     var gl = null, uni = null;
@@ -385,7 +385,7 @@
         paths[d.layer].moveTo(d.x, d.y);
         paths[d.layer].lineTo(d.x - d.len * d.slant, d.y - d.len);
       }
-      ctx.strokeStyle = 'rgb(174,188,235)';
+      ctx.strokeStyle = 'rgb(218,210,210)';
       for (var j = 0; j < 3; j++) {
         ctx.lineWidth = styles[j][0];
         ctx.globalAlpha = styles[j][1] * (1 + glow * 0.8);
