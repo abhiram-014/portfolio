@@ -307,27 +307,28 @@ nav.scrolled {
    with position:absolute and z-index:0.
    Its internal canvases automatically fill the hero section. */
 
-/* Layer 1: Subtle red radial ambient overlay ABOVE the storm (lets clouds & lightning shine through) */
+/* Layer 1: Subtle dark crimson atmosphere ABOVE the storm (deep black dominant) */
 .hero-bg {
   position: absolute;
   inset: 0;
   z-index: 1;
   background:
-    radial-gradient(ellipse 65% 55% at 50% 42%, rgba(162, 14, 25, 0.22) 0%, rgba(81, 8, 13, 0.10) 45%, transparent 75%);
+    radial-gradient(circle at 50% 44%, rgba(81, 13, 24, 0.34) 0%, rgba(48, 9, 16, 0.24) 28%, rgba(25, 7, 12, 0.14) 52%, rgba(11, 6, 9, 0.06) 72%, transparent 88%),
+    radial-gradient(ellipse 80% 65% at 50% 50%, rgba(48, 9, 16, 0.18) 0%, rgba(11, 6, 9, 0.12) 55%, rgba(5, 5, 5, 0.35) 100%);
   pointer-events: none;
 }
 
-/* Strong red radial illumination directly behind head/upper torso */
+/* Soft dark crimson glow directly behind portrait & circular typography */
 .hero-glow {
   position: absolute;
-  top: 42%;
+  top: 44%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: clamp(420px, 52vw, 780px);
-  height: clamp(420px, 52vw, 780px);
+  width: clamp(460px, 56vw, 820px);
+  height: clamp(460px, 56vw, 820px);
   border-radius: 50%;
-  background: radial-gradient(circle at center, rgba(227, 38, 54, 0.45) 0%, rgba(162, 14, 25, 0.25) 40%, rgba(81, 8, 13, 0.12) 65%, transparent 80%);
-  filter: blur(50px);
+  background: radial-gradient(circle at center, rgba(81, 13, 24, 0.52) 0%, rgba(48, 9, 16, 0.32) 38%, rgba(25, 7, 12, 0.14) 64%, transparent 82%);
+  filter: blur(55px);
   pointer-events: none;
 }
 
@@ -425,17 +426,30 @@ nav.scrolled {
   overflow: visible;
 }
 
-/* Ring 1 (Outer) — Soft white / warm grey, bold uppercase */
+/* Alternating word colours within every ring */
+.orbit-ring .orbit-w {
+  fill: #F5F2F0;
+}
+
+.orbit-ring .orbit-r {
+  fill: #B51F30;
+}
+
+.orbit-ring .orbit-sep {
+  fill: rgba(245, 242, 240, 0.38);
+}
+
+/* Ring 1 (Outer) — Bold uppercase, brightest depth layer */
 .orbit-ring-1 text {
   font-family: var(--font-primary);
   font-size: 18px;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  fill: rgba(245, 242, 240, 0.58);
+  opacity: 0.72;
 }
 
-/* Ring 2 — Muted crimson, italic serif */
+/* Ring 2 — Italic serif */
 .orbit-ring-2 text {
   font-family: var(--font-secondary);
   font-size: 17px;
@@ -443,20 +457,20 @@ nav.scrolled {
   font-style: italic;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  fill: rgba(227, 38, 54, 0.50);
+  opacity: 0.62;
 }
 
-/* Ring 3 — Bright muted red, bold uppercase */
+/* Ring 3 — Bold uppercase */
 .orbit-ring-3 text {
   font-family: var(--font-primary);
   font-size: 16px;
   font-weight: 700;
   letter-spacing: 0.13em;
   text-transform: uppercase;
-  fill: rgba(227, 38, 54, 0.44);
+  opacity: 0.54;
 }
 
-/* Ring 4 — Dark crimson, italic serif */
+/* Ring 4 — Italic serif */
 .orbit-ring-4 text {
   font-family: var(--font-secondary);
   font-size: 15px;
@@ -464,27 +478,27 @@ nav.scrolled {
   font-style: italic;
   letter-spacing: 0.11em;
   text-transform: uppercase;
-  fill: rgba(162, 14, 25, 0.35);
+  opacity: 0.44;
 }
 
-/* Ring 5 — Deep red, bold uppercase */
+/* Ring 5 — Bold uppercase */
 .orbit-ring-5 text {
   font-family: var(--font-primary);
   font-size: 14.5px;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  fill: rgba(162, 14, 25, 0.26);
+  opacity: 0.34;
 }
 
-/* Ring 6 (Inner) — Very dark red, semi-bold uppercase */
+/* Ring 6 (Inner) — Semi-bold uppercase, most subdued depth layer */
 .orbit-ring-6 text {
   font-family: var(--font-primary);
   font-size: 14px;
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  fill: rgba(81, 8, 13, 0.20);
+  opacity: 0.26;
 }
 
 /* Layer 2: Central low-poly portrait (BEHIND typography, with smooth bottom fade) */
@@ -574,15 +588,16 @@ nav.scrolled {
 .hero-tagline-sub {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 0.9rem;
-  margin-top: 1.25rem;
+  margin-top: 1.65rem;
   font-family: var(--font-primary);
-  font-size: clamp(0.55rem, 1vw, 0.72rem);
+  font-size: clamp(0.6rem, 1.05vw, 0.76rem);
   font-weight: 600;
   letter-spacing: 0.32em;
   text-transform: uppercase;
-  color: rgba(245, 242, 240, 0.82);
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+  color: rgba(245, 242, 240, 0.88);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
 }
 
 .hero-tagline-sub .slash {
@@ -596,7 +611,7 @@ nav.scrolled {
   z-index: 7;
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
+  gap: 0.4rem;
   pointer-events: none;
 }
 
@@ -615,13 +630,15 @@ nav.scrolled {
 
 .hero-side-line {
   font-family: var(--font-primary);
-  font-size: 0.58rem;
+  font-size: clamp(0.64rem, 0.82vw, 0.76rem);
   font-weight: 600;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: rgba(245, 242, 240, 0.65);
+  color: #F5F2F0;
+  opacity: 0.85;
   display: block;
-  line-height: 1.6;
+  line-height: 1.75;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.75);
 }
 
 /* Layer 5: Bottom controls */
@@ -1983,8 +2000,8 @@ footer {
     padding: 1.5rem;
   }
   .hero-side-line {
-    font-size: 0.52rem;
-    letter-spacing: 0.16em;
+    font-size: 0.62rem;
+    letter-spacing: 0.2em;
   }
   .hero-bottom {
     padding: 1.5rem var(--pad);
@@ -2073,7 +2090,19 @@ footer {
     margin-top: 0.85rem;
   }
   .hero-side {
-    display: none; /* Maintain clean focus on portrait & foreground typography */
+    top: 13%;
+    transform: none;
+  }
+  .hero-side-left {
+    left: var(--pad);
+  }
+  .hero-side-right {
+    right: var(--pad);
+  }
+  .hero-side-line {
+    font-size: 0.54rem;
+    letter-spacing: 0.16em;
+    opacity: 0.8;
   }
   .hero-scroll-indicator {
     display: none;
@@ -2123,6 +2152,15 @@ footer {
     font-size: 0.46rem;
     letter-spacing: 0.16em;
     gap: 0.5rem;
+    margin-top: 1.15rem;
+  }
+  .hero-side {
+    top: 12.5%;
+  }
+  .hero-side-line {
+    font-size: 0.48rem;
+    letter-spacing: 0.12em;
+    line-height: 1.55;
   }
   .hero-showreel-label {
     font-size: 0.52rem;
@@ -2160,11 +2198,11 @@ footer {
   .orbit-ring-5 text { font-size: 6.5px; }
   .orbit-ring-6 text { font-size: 6px; }
   .hero-portrait {
-    width: 240px;
-    max-height: 68vh;
+    width: 285px;
+    max-height: 74vh;
   }
   .hero-title {
-    top: 76%;
+    top: 81%;
   }
   .hero-word-creative {
     font-size: 1.9rem;
