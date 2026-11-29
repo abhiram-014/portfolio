@@ -283,11 +283,11 @@ nav.scrolled {
    - EDIT / DESIGN / DIRECT subtitle
 ═══════════════════════════════════════════ */
 .hero {
-  --hero-red: #A20E19;
-  --hero-red-accent: #E32636;
-  --hero-crimson: #51080D;
+  --hero-red: #65101D;
+  --hero-red-accent: #B51F30;
+  --hero-crimson: #30080F;
   --hero-black: #050505;
-  --hero-near-black: #090607;
+  --hero-near-black: #0A0507;
 
   position: relative;
   width: 100%;
@@ -298,36 +298,33 @@ nav.scrolled {
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  background: #06070d; /* Storm base colour as fallback */
+  background: #050505;
   isolation: isolate;
 }
 
-/* ── Storm background layer (z-index 0, injected by StormBackground.init) ── */
-/* The storm .storm-bg container is inserted as first child of .hero
-   with position:absolute and z-index:0.
-   Its internal canvases automatically fill the hero section. */
-
-/* Layer 1: Subtle dark crimson atmosphere ABOVE the storm (deep black dominant) */
+/* Layer 1: Wide black-and-dark-crimson atmospheric background (no blue/purple) */
 .hero-bg {
   position: absolute;
   inset: 0;
   z-index: 1;
   background:
-    radial-gradient(circle at 50% 44%, rgba(81, 13, 24, 0.34) 0%, rgba(48, 9, 16, 0.24) 28%, rgba(25, 7, 12, 0.14) 52%, rgba(11, 6, 9, 0.06) 72%, transparent 88%),
-    radial-gradient(ellipse 80% 65% at 50% 50%, rgba(48, 9, 16, 0.18) 0%, rgba(11, 6, 9, 0.12) 55%, rgba(5, 5, 5, 0.35) 100%);
+    radial-gradient(ellipse 42% 46% at 18% 52%, rgba(48, 8, 15, 0.32) 0%, rgba(25, 6, 9, 0.14) 55%, transparent 85%),
+    radial-gradient(ellipse 42% 46% at 82% 52%, rgba(48, 8, 15, 0.32) 0%, rgba(25, 6, 9, 0.14) 55%, transparent 85%),
+    radial-gradient(ellipse 88% 60% at 50% 48%, rgba(74, 11, 22, 0.44) 0%, rgba(48, 8, 15, 0.32) 34%, rgba(25, 6, 9, 0.22) 58%, rgba(10, 5, 7, 0.12) 78%, #050505 100%),
+    #050505;
   pointer-events: none;
 }
 
-/* Soft dark crimson glow directly behind portrait & circular typography */
+/* Richer subtle red illumination behind portrait & circular typography */
 .hero-glow {
   position: absolute;
   top: 44%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: clamp(460px, 56vw, 820px);
-  height: clamp(460px, 56vw, 820px);
+  width: clamp(500px, 60vw, 880px);
+  height: clamp(460px, 54vw, 800px);
   border-radius: 50%;
-  background: radial-gradient(circle at center, rgba(81, 13, 24, 0.52) 0%, rgba(48, 9, 16, 0.32) 38%, rgba(25, 7, 12, 0.14) 64%, transparent 82%);
+  background: radial-gradient(circle at center, rgba(101, 16, 29, 0.48) 0%, rgba(74, 11, 22, 0.30) 38%, rgba(48, 8, 15, 0.14) 64%, transparent 82%);
   filter: blur(55px);
   pointer-events: none;
 }
@@ -340,8 +337,8 @@ nav.scrolled {
   pointer-events: none;
   background-size: 56px 56px;
   background-image:
-    linear-gradient(to right, rgba(245, 242, 240, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(227, 38, 54, 0.04) 1px, transparent 1px);
+    linear-gradient(to right, rgba(245, 242, 240, 0.024) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(181, 31, 48, 0.028) 1px, transparent 1px);
   mask-image: radial-gradient(ellipse 85% 75% at 50% 50%, black 30%, rgba(0, 0, 0, 0.4) 70%, transparent 95%);
   -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 50%, black 30%, rgba(0, 0, 0, 0.4) 70%, transparent 95%);
 }
@@ -439,17 +436,17 @@ nav.scrolled {
   fill: rgba(245, 242, 240, 0.38);
 }
 
-/* Ring 1 (Outer) — Bold uppercase, brightest depth layer */
+/* Ring 1 (Outer) — Bold uppercase, fades naturally into background (20%) */
 .orbit-ring-1 text {
   font-family: var(--font-primary);
   font-size: 18px;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  opacity: 0.72;
+  opacity: 0.20;
 }
 
-/* Ring 2 — Italic serif */
+/* Ring 2 — Italic serif (35%) */
 .orbit-ring-2 text {
   font-family: var(--font-secondary);
   font-size: 17px;
@@ -457,20 +454,20 @@ nav.scrolled {
   font-style: italic;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  opacity: 0.62;
+  opacity: 0.35;
 }
 
-/* Ring 3 — Bold uppercase */
+/* Ring 3 — Bold uppercase (50%) */
 .orbit-ring-3 text {
   font-family: var(--font-primary);
   font-size: 16px;
   font-weight: 700;
   letter-spacing: 0.13em;
   text-transform: uppercase;
-  opacity: 0.54;
+  opacity: 0.50;
 }
 
-/* Ring 4 — Italic serif */
+/* Ring 4 — Italic serif (65%) */
 .orbit-ring-4 text {
   font-family: var(--font-secondary);
   font-size: 15px;
@@ -478,27 +475,27 @@ nav.scrolled {
   font-style: italic;
   letter-spacing: 0.11em;
   text-transform: uppercase;
-  opacity: 0.44;
+  opacity: 0.65;
 }
 
-/* Ring 5 — Bold uppercase */
+/* Ring 5 — Bold uppercase (75%) */
 .orbit-ring-5 text {
   font-family: var(--font-primary);
   font-size: 14.5px;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  opacity: 0.34;
+  opacity: 0.75;
 }
 
-/* Ring 6 (Inner) — Semi-bold uppercase, most subdued depth layer */
+/* Ring 6 (Inner) — Semi-bold uppercase, clearest inner ring (85%) */
 .orbit-ring-6 text {
   font-family: var(--font-primary);
   font-size: 14px;
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  opacity: 0.26;
+  opacity: 0.85;
 }
 
 /* Layer 2: Central low-poly portrait (BEHIND typography, with smooth bottom fade) */

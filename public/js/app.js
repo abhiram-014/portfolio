@@ -120,7 +120,6 @@ const PORTFOLIO_VIDEOS = [
 document.addEventListener('DOMContentLoaded', () => {
   initNavScroll();
   initMobileNav();
-  initStormBackground();
   initShowreelLazyLoad();
   renderPortfolioGrid();
 
@@ -133,51 +132,6 @@ document.addEventListener('DOMContentLoaded', () => {
     initCSSFallback();
   }
 });
-
-/* ═══════════════════════════════════════════
-   STORM BACKGROUND INTEGRATION
-   WebGL storm clouds + canvas lightning + rain
-   contained inside #hero, with pause/resume toggle
-═══════════════════════════════════════════ */
-let stormInstance = null;
-
-function initStormBackground() {
-  const hero = document.getElementById('hero');
-  if (!hero || typeof StormBackground === 'undefined') return;
-
-  stormInstance = StormBackground.init({
-    container: hero,
-    zIndex: 0,
-    ignoreSelector: 'a, button, nav, .hero-storm-toggle'
-  });
-
-  // Expose for debugging/verification
-  window.storm = stormInstance;
-
-  const toggleBtn = document.querySelector('.hero-storm-toggle');
-  if (toggleBtn && stormInstance) {
-    let paused = false;
-    toggleBtn.setAttribute('aria-pressed', 'false');
-
-    toggleBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      paused = !paused;
-      if (paused) {
-        stormInstance.pause();
-        toggleBtn.setAttribute('data-paused', 'true');
-        toggleBtn.setAttribute('aria-pressed', 'true');
-        toggleBtn.setAttribute('aria-label', 'Resume storm animation');
-        toggleBtn.setAttribute('title', 'Resume storm animation');
-      } else {
-        stormInstance.resume();
-        toggleBtn.removeAttribute('data-paused');
-        toggleBtn.setAttribute('aria-pressed', 'false');
-        toggleBtn.setAttribute('aria-label', 'Pause storm animation');
-        toggleBtn.setAttribute('title', 'Pause storm animation');
-      }
-    });
-  }
-}
 
 /* ═══════════════════════════════════════════
    GSAP INITIALIZATION
