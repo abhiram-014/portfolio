@@ -215,19 +215,21 @@ nav.scrolled {
 }
 
 .nav-links a {
-  color: var(--white-50);
+  color: #F5F2F0;
   text-decoration: none;
-  font-size: var(--fs-label);
+  font-size: 0.78rem;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  transition: color 0.3s ease;
+  opacity: 0.9;
+  transition: color 0.3s ease, opacity 0.3s ease;
   font-family: var(--font-primary);
 }
 
 .nav-links a:hover,
 .nav-links a:focus-visible {
-  color: var(--white);
+  color: #FFFFFF;
+  opacity: 1;
 }
 
 .nav-actions {
@@ -239,37 +241,39 @@ nav.scrolled {
 .nav-btn-showreel {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.5rem 1.35rem;
-  border: 1px solid #E32636;
+  justify-content: center;
+  gap: 0.7rem;
+  padding: 0.85rem 2.1rem;
+  border: 1px solid #C51E32;
   border-radius: 9999px;
-  color: var(--white);
-  background: rgba(5, 5, 5, 0.45);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  color: #FFFFFF;
+  background: #C51E32;
   font-family: var(--font-primary);
-  font-size: 0.62rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   text-decoration: none;
-  transition: all 0.3s ease;
+  box-shadow: 0 6px 24px rgba(197, 30, 50, 0.35);
+  transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
 }
 
 .nav-btn-showreel:hover {
-  background: #E32636;
-  color: #fff;
-  box-shadow: 0 0 20px rgba(227, 38, 54, 0.45);
+  background: #d8243a;
+  border-color: #d8243a;
+  color: #FFFFFF;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 30px rgba(197, 30, 50, 0.55);
 }
 
 .nav-play-icon {
-  font-size: 0.52rem;
-  color: #E32636;
-  transition: color 0.3s ease;
+  font-size: 0.68rem;
+  color: #FFFFFF;
+  line-height: 1;
 }
 
 .nav-btn-showreel:hover .nav-play-icon {
-  color: #fff;
+  color: #FFFFFF;
 }
 
 /* ═══════════════════════════════════════════
@@ -302,28 +306,28 @@ nav.scrolled {
   isolation: isolate;
 }
 
-/* Layer 1: Wide black-and-dark-crimson atmospheric overlay ABOVE the storm (lets storm clouds & lightning shine through) */
+/* Layer 1: Restrained black-and-dark-crimson atmospheric overlay ABOVE the storm */
 .hero-bg {
   position: absolute;
   inset: 0;
   z-index: 1;
   background:
-    radial-gradient(ellipse 42% 46% at 18% 52%, rgba(48, 8, 15, 0.26) 0%, rgba(25, 6, 9, 0.12) 55%, transparent 85%),
-    radial-gradient(ellipse 42% 46% at 82% 52%, rgba(48, 8, 15, 0.26) 0%, rgba(25, 6, 9, 0.12) 55%, transparent 85%),
-    radial-gradient(ellipse 88% 60% at 50% 48%, rgba(74, 11, 22, 0.36) 0%, rgba(48, 8, 15, 0.24) 34%, rgba(25, 6, 9, 0.15) 58%, rgba(10, 5, 7, 0.08) 78%, transparent 100%);
+    radial-gradient(ellipse 40% 44% at 18% 52%, rgba(48, 8, 15, 0.16) 0%, rgba(25, 6, 9, 0.07) 55%, transparent 85%),
+    radial-gradient(ellipse 40% 44% at 82% 52%, rgba(48, 8, 15, 0.16) 0%, rgba(25, 6, 9, 0.07) 55%, transparent 85%),
+    radial-gradient(ellipse 84% 58% at 50% 48%, rgba(74, 11, 22, 0.24) 0%, rgba(48, 8, 15, 0.15) 34%, rgba(25, 6, 9, 0.08) 58%, transparent 100%);
   pointer-events: none;
 }
 
-/* Richer subtle red illumination behind portrait & circular typography */
+/* Subtle red illumination behind portrait & circular typography (reduced haze) */
 .hero-glow {
   position: absolute;
   top: 44%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: clamp(500px, 60vw, 880px);
-  height: clamp(460px, 54vw, 800px);
+  width: clamp(460px, 56vw, 820px);
+  height: clamp(440px, 52vw, 760px);
   border-radius: 50%;
-  background: radial-gradient(circle at center, rgba(101, 16, 29, 0.48) 0%, rgba(74, 11, 22, 0.30) 38%, rgba(48, 8, 15, 0.14) 64%, transparent 82%);
+  background: radial-gradient(circle at center, rgba(101, 16, 29, 0.30) 0%, rgba(74, 11, 22, 0.18) 38%, rgba(48, 8, 15, 0.08) 64%, transparent 82%);
   filter: blur(55px);
   pointer-events: none;
 }
@@ -422,79 +426,66 @@ nav.scrolled {
   overflow: visible;
 }
 
-/* Alternating word colours within every ring */
-.orbit-ring .orbit-w {
+/* Unified soft-white circular typography across all six rings */
+.orbit-ring text {
   fill: #F5F2F0;
+  opacity: 0.42;
 }
 
-.orbit-ring .orbit-r {
-  fill: #B51F30;
-}
-
-.orbit-ring .orbit-sep {
-  fill: rgba(245, 242, 240, 0.38);
-}
-
-/* Ring 1 (Outer) — Bold uppercase, fades naturally into background (20%) */
+/* Ring 1 (Outer) — Bold uppercase */
 .orbit-ring-1 text {
+  font-family: var(--font-primary);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* Ring 2 — Italic serif */
+.orbit-ring-2 text {
+  font-family: var(--font-secondary);
+  font-size: 19px;
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Ring 3 — Bold uppercase */
+.orbit-ring-3 text {
   font-family: var(--font-primary);
   font-size: 18px;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.15em;
   text-transform: uppercase;
-  opacity: 0.20;
 }
 
-/* Ring 2 — Italic serif (35%) */
-.orbit-ring-2 text {
+/* Ring 4 — Italic serif */
+.orbit-ring-4 text {
   font-family: var(--font-secondary);
   font-size: 17px;
   font-weight: 400;
   font-style: italic;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.13em;
   text-transform: uppercase;
-  opacity: 0.35;
 }
 
-/* Ring 3 — Bold uppercase (50%) */
-.orbit-ring-3 text {
+/* Ring 5 — Bold uppercase */
+.orbit-ring-5 text {
   font-family: var(--font-primary);
   font-size: 16px;
   font-weight: 700;
-  letter-spacing: 0.13em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  opacity: 0.50;
 }
 
-/* Ring 4 — Italic serif (65%) */
-.orbit-ring-4 text {
-  font-family: var(--font-secondary);
-  font-size: 15px;
-  font-weight: 400;
-  font-style: italic;
-  letter-spacing: 0.11em;
-  text-transform: uppercase;
-  opacity: 0.65;
-}
-
-/* Ring 5 — Bold uppercase (75%) */
-.orbit-ring-5 text {
-  font-family: var(--font-primary);
-  font-size: 14.5px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  opacity: 0.75;
-}
-
-/* Ring 6 (Inner) — Semi-bold uppercase, clearest inner ring (85%) */
+/* Ring 6 (Inner) — Semi-bold uppercase */
 .orbit-ring-6 text {
   font-family: var(--font-primary);
-  font-size: 14px;
+  font-size: 15.5px;
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  opacity: 0.85;
 }
 
 /* Layer 2: Central low-poly portrait (BEHIND typography, with smooth bottom fade) */
@@ -528,7 +519,7 @@ nav.scrolled {
 /* Layer 3: Foreground editorial typography (IN FRONT of portrait, BELOW the neck!) */
 .hero-title {
   position: absolute;
-  top: 73%;
+  top: 70%;
   left: 50%;
   transform: translate(-50%, -50%);
   z-index: 6;
@@ -540,6 +531,11 @@ nav.scrolled {
   pointer-events: none;
   width: 100%;
   padding: 0 1rem;
+}
+
+.hero-btn-showreel {
+  margin-top: 1.5rem;
+  pointer-events: auto;
 }
 
 .hero-headline-new {
@@ -712,23 +708,25 @@ nav.scrolled {
 }
 
 .hero-scroll-arrow {
-  font-size: 0.75rem;
-  color: rgba(245, 242, 240, 0.5);
+  font-size: 0.85rem;
+  color: #E8E5E2;
+  opacity: 0.85;
   animation: scrollBob 2s ease-in-out infinite;
 }
 
 @keyframes scrollBob {
-  0%, 100% { transform: translateY(0); opacity: 0.4; }
+  0%, 100% { transform: translateY(0); opacity: 0.65; }
   50% { transform: translateY(4px); opacity: 1; }
 }
 
 .hero-scroll-text {
   font-family: var(--font-primary);
-  font-size: 0.52rem;
-  font-weight: 500;
-  letter-spacing: 0.25em;
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: rgba(245, 242, 240, 0.5);
+  color: #E8E5E2;
+  opacity: 0.85;
 }
 
 /* ═══════════════════════════════════════════
@@ -2069,7 +2067,12 @@ footer {
     max-height: 75vh;
   }
   .hero-title {
-    top: 79%;
+    top: 75%;
+  }
+  .hero-btn-showreel {
+    padding: 0.7rem 1.7rem;
+    font-size: 0.7rem;
+    margin-top: 1.15rem;
   }
   .hero-word-creative {
     font-size: clamp(2.3rem, 10.5vw, 4.2rem);
@@ -2134,7 +2137,12 @@ footer {
     max-height: 72vh;
   }
   .hero-title {
-    top: 76%;
+    top: 74%;
+  }
+  .hero-btn-showreel {
+    padding: 0.6rem 1.45rem;
+    font-size: 0.65rem;
+    margin-top: 1rem;
   }
   .hero-word-creative {
     font-size: clamp(2.1rem, 10.5vw, 3.6rem);

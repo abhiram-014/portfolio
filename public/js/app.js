@@ -148,34 +148,29 @@ function initStormBackground() {
   stormInstance = StormBackground.init({
     container: hero,
     zIndex: 0,
-    ignoreSelector: 'a, button, nav, .hero-storm-toggle'
+    autoStrikes: false,
+    rainDesktop: 0,
+    rainMobile: 0,
+    interactive: false
   });
 
   // Expose for debugging/verification
   window.storm = stormInstance;
 
-  const toggleBtn = document.querySelector('.hero-storm-toggle');
-  if (toggleBtn && stormInstance) {
-    let paused = false;
-    toggleBtn.setAttribute('aria-pressed', 'false');
-
-    toggleBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      paused = !paused;
-      if (paused) {
-        stormInstance.pause();
-        toggleBtn.setAttribute('data-paused', 'true');
-        toggleBtn.setAttribute('aria-pressed', 'true');
-        toggleBtn.setAttribute('aria-label', 'Resume storm animation');
-        toggleBtn.setAttribute('title', 'Resume storm animation');
-      } else {
-        stormInstance.resume();
-        toggleBtn.removeAttribute('data-paused');
-        toggleBtn.setAttribute('aria-pressed', 'false');
-        toggleBtn.setAttribute('aria-label', 'Pause storm animation');
-        toggleBtn.setAttribute('title', 'Pause storm animation');
-      }
-    });
+  // One controlled cinematic lightning moment near the headline area (slightly away from face)
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!prefersReducedMotion) {
+    setTimeout(() => {
+      if (!stormInstance) return;
+      const rect = hero.getBoundingClientRect();
+      const targetX = rect.width * 0.78;
+      const targetY = rect.height * 0.74;
+      stormInstance.strike(targetX, targetY);
+      // After the 0.75s bolt envelope + fade completes, pause the loop so it stays calm and dark
+      setTimeout(() => {
+        if (stormInstance) stormInstance.pause();
+      }, 950);
+    }, 1500);
   }
 }
 
@@ -203,7 +198,7 @@ function initGSAP() {
   // ── Reduced motion: no animation, just show content ──
   mm.add('(prefers-reduced-motion: reduce)', () => {
     // Make everything visible immediately
-    gsap.set('.hero-bg, .hero-glow, .hero-grid, .hero-texture, .hero-orbit, .hero-portrait, .hero-word-creative, .hero-word-director, .hero-tagline-sub, .hero-side, .hero-bottom', {
+    gsap.set('.hero-bg, .hero-glow, .hero-grid, .hero-texture, .hero-orbit, .hero-portrait, .hero-word-creative, .hero-word-director, .hero-tagline-sub, .hero-btn-showreel, .hero-side, .hero-bottom', {
       visibility: 'visible',
       opacity: 1
     });
@@ -274,10 +269,11 @@ function initHeroTimeline() {
     ease: 'power3.out'
   }, '-=0.8')
 
-  .from('.hero-tagline-sub', {
+  .from('.hero-tagline-sub, .hero-btn-showreel', {
     opacity: 0,
     y: 16,
     duration: 0.8,
+    stagger: 0.1,
     ease: 'power2.out'
   }, '-=0.6')
 

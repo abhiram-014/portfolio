@@ -204,6 +204,9 @@
     var host = options.container || null;
     var fullPage = !host;
     var auto = options.autoStrikes !== false;
+    var interactive = options.interactive !== false;
+    var rainDesktopCount = options.rainDesktop != null ? options.rainDesktop : CONFIG.rainDesktop;
+    var rainMobileCount = options.rainMobile != null ? options.rainMobile : CONFIG.rainMobile;
 
     var root = doc.createElement('div');
     root.setAttribute('aria-hidden', 'true');
@@ -299,7 +302,7 @@
       };
     }
     function seedRain() {
-      var n = mobileQuery.matches ? CONFIG.rainMobile : CONFIG.rainDesktop;
+      var n = mobileQuery.matches ? rainMobileCount : rainDesktopCount;
       rain = [];
       for (var i = 0; i < n; i++) rain.push(makeDrop(true));
     }
@@ -518,7 +521,7 @@
     }
     function onUp(e) {
       activity();
-      if (!down || e.pointerId !== down.id) return;
+      if (!interactive || !down || e.pointerId !== down.id) return;
       var moved = Math.hypot(e.clientX - down.x, e.clientY - down.y);
       down = null;
       if (moved > 12) return; // a drag or scroll, not a tap
