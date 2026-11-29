@@ -242,20 +242,20 @@ nav.scrolled {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.7rem;
-  padding: 0.85rem 2.1rem;
+  gap: 0.6rem;
+  padding: 0.72rem 1.55rem;
   border: 1px solid #C51E32;
-  border-radius: 9999px;
+  border-radius: 6px;
   color: #FFFFFF;
   background: #C51E32;
   font-family: var(--font-primary);
-  font-size: 0.78rem;
+  font-size: 0.74rem;
   font-weight: 700;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   text-decoration: none;
-  box-shadow: 0 6px 24px rgba(197, 30, 50, 0.35);
-  transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+  box-shadow: 0 4px 18px rgba(197, 30, 50, 0.32);
+  transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .nav-btn-showreel:hover {
@@ -408,12 +408,12 @@ nav.scrolled {
 /* ── Layer 1.5: Six concentric typographic orbit rings ── */
 .hero-orbit {
   position: absolute;
-  top: 52%;
+  top: 54%;
   left: 50%;
   transform: translate(-50%, -50%);
   z-index: 2;
-  width: clamp(540px, 48vw, 760px);
-  height: clamp(540px, 48vw, 760px);
+  width: clamp(480px, 44vw, 680px);
+  height: clamp(480px, 44vw, 680px);
   pointer-events: none;
   display: flex;
   align-items: center;
@@ -426,66 +426,50 @@ nav.scrolled {
   overflow: visible;
 }
 
-/* Unified soft-white circular typography across all six rings */
+/* Unified Helvetica Neue soft-white circular typography across all six rings */
 .orbit-ring text {
+  font-family: var(--font-primary);
+  font-style: normal;
+  font-weight: 500;
+  text-transform: uppercase;
   fill: #F5F2F0;
-  opacity: 0.42;
+  opacity: 0.40;
 }
 
-/* Ring 1 (Outer) — Bold uppercase */
+/* Ring 1 (Outer) */
 .orbit-ring-1 text {
-  font-family: var(--font-primary);
-  font-size: 20px;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  font-size: 14.5px;
+  letter-spacing: 0.14em;
 }
 
-/* Ring 2 — Italic serif */
+/* Ring 2 */
 .orbit-ring-2 text {
-  font-family: var(--font-secondary);
-  font-size: 19px;
-  font-weight: 400;
-  font-style: italic;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-/* Ring 3 — Bold uppercase */
-.orbit-ring-3 text {
-  font-family: var(--font-primary);
-  font-size: 18px;
-  font-weight: 700;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-}
-
-/* Ring 4 — Italic serif */
-.orbit-ring-4 text {
-  font-family: var(--font-secondary);
-  font-size: 17px;
-  font-weight: 400;
-  font-style: italic;
+  font-size: 14px;
   letter-spacing: 0.13em;
-  text-transform: uppercase;
 }
 
-/* Ring 5 — Bold uppercase */
+/* Ring 3 */
+.orbit-ring-3 text {
+  font-size: 13.5px;
+  letter-spacing: 0.13em;
+}
+
+/* Ring 4 */
+.orbit-ring-4 text {
+  font-size: 13px;
+  letter-spacing: 0.12em;
+}
+
+/* Ring 5 */
 .orbit-ring-5 text {
-  font-family: var(--font-primary);
-  font-size: 16px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-size: 12.5px;
+  letter-spacing: 0.12em;
 }
 
-/* Ring 6 (Inner) — Semi-bold uppercase */
+/* Ring 6 (Inner) */
 .orbit-ring-6 text {
-  font-family: var(--font-primary);
-  font-size: 15.5px;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 0.12em;
 }
 
 /* Layer 2: Central low-poly portrait (BEHIND typography, with smooth bottom fade) */
@@ -519,7 +503,7 @@ nav.scrolled {
 /* Layer 3: Foreground editorial typography (IN FRONT of portrait, BELOW the neck!) */
 .hero-title {
   position: absolute;
-  top: 70%;
+  top: 73%;
   left: 50%;
   transform: translate(-50%, -50%);
   z-index: 6;
@@ -531,11 +515,6 @@ nav.scrolled {
   pointer-events: none;
   width: 100%;
   padding: 0 1rem;
-}
-
-.hero-btn-showreel {
-  margin-top: 1.5rem;
-  pointer-events: auto;
 }
 
 .hero-headline-new {
@@ -603,7 +582,7 @@ nav.scrolled {
   z-index: 7;
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
+  gap: 0.18rem;
   pointer-events: none;
 }
 
@@ -622,14 +601,14 @@ nav.scrolled {
 
 .hero-side-line {
   font-family: var(--font-primary);
-  font-size: clamp(0.64rem, 0.82vw, 0.76rem);
-  font-weight: 600;
-  letter-spacing: 0.24em;
+  font-size: clamp(0.78rem, 1vw, 0.94rem);
+  font-weight: 500;
+  letter-spacing: 0.10em;
   text-transform: uppercase;
   color: #F5F2F0;
-  opacity: 0.85;
+  opacity: 0.88;
   display: block;
-  line-height: 1.75;
+  line-height: 1.35;
   text-shadow: 0 2px 12px rgba(0, 0, 0, 0.75);
 }
 
@@ -1880,16 +1859,16 @@ footer {
 /* ── 1200px ── */
 @media (max-width: 1200px) {
   .hero-orbit {
-    top: 53%;
-    width: clamp(540px, 54vw, 800px);
-    height: clamp(540px, 54vw, 800px);
+    top: 55%;
+    width: clamp(440px, 48vw, 620px);
+    height: clamp(440px, 48vw, 620px);
   }
-  .orbit-ring-1 text { font-size: 16px; }
-  .orbit-ring-2 text { font-size: 15px; }
-  .orbit-ring-3 text { font-size: 14.5px; }
-  .orbit-ring-4 text { font-size: 13.5px; }
-  .orbit-ring-5 text { font-size: 13px; }
-  .orbit-ring-6 text { font-size: 12.5px; }
+  .orbit-ring-1 text { font-size: 13.5px; }
+  .orbit-ring-2 text { font-size: 13px; }
+  .orbit-ring-3 text { font-size: 12.5px; }
+  .orbit-ring-4 text { font-size: 12px; }
+  .orbit-ring-5 text { font-size: 11.5px; }
+  .orbit-ring-6 text { font-size: 11px; }
   .hero-title {
     top: 68%;
   }
@@ -1914,15 +1893,15 @@ footer {
 @media (max-width: 992px) {
   .hero-orbit {
     top: 58%;
-    width: clamp(440px, 55vw, 640px);
-    height: clamp(440px, 55vw, 640px);
+    width: clamp(400px, 50vw, 560px);
+    height: clamp(400px, 50vw, 560px);
   }
-  .orbit-ring-1 text { font-size: 14.5px; }
-  .orbit-ring-2 text { font-size: 13.5px; }
-  .orbit-ring-3 text { font-size: 13px; }
-  .orbit-ring-4 text { font-size: 12px; }
-  .orbit-ring-5 text { font-size: 11.5px; }
-  .orbit-ring-6 text { font-size: 11px; }
+  .orbit-ring-1 text { font-size: 12.5px; }
+  .orbit-ring-2 text { font-size: 12px; }
+  .orbit-ring-3 text { font-size: 11.5px; }
+  .orbit-ring-4 text { font-size: 11px; }
+  .orbit-ring-5 text { font-size: 10.5px; }
+  .orbit-ring-6 text { font-size: 10px; }
   .impact-inner {
     grid-template-columns: minmax(0, 1fr);
     gap: 2.5rem;
@@ -1994,8 +1973,8 @@ footer {
     padding: 1.5rem;
   }
   .hero-side-line {
-    font-size: 0.62rem;
-    letter-spacing: 0.2em;
+    font-size: 0.72rem;
+    letter-spacing: 0.09em;
   }
   .hero-bottom {
     padding: 1.5rem var(--pad);
@@ -2067,12 +2046,7 @@ footer {
     max-height: 75vh;
   }
   .hero-title {
-    top: 75%;
-  }
-  .hero-btn-showreel {
-    padding: 0.7rem 1.7rem;
-    font-size: 0.7rem;
-    margin-top: 1.15rem;
+    top: 79%;
   }
   .hero-word-creative {
     font-size: clamp(2.3rem, 10.5vw, 4.2rem);
@@ -2099,9 +2073,9 @@ footer {
     right: var(--pad);
   }
   .hero-side-line {
-    font-size: 0.54rem;
-    letter-spacing: 0.16em;
-    opacity: 0.8;
+    font-size: 0.64rem;
+    letter-spacing: 0.08em;
+    opacity: 0.85;
   }
   .hero-scroll-indicator {
     display: none;
@@ -2137,12 +2111,7 @@ footer {
     max-height: 72vh;
   }
   .hero-title {
-    top: 74%;
-  }
-  .hero-btn-showreel {
-    padding: 0.6rem 1.45rem;
-    font-size: 0.65rem;
-    margin-top: 1rem;
+    top: 76%;
   }
   .hero-word-creative {
     font-size: clamp(2.1rem, 10.5vw, 3.6rem);
@@ -2162,9 +2131,9 @@ footer {
     top: 12.5%;
   }
   .hero-side-line {
-    font-size: 0.48rem;
-    letter-spacing: 0.12em;
-    line-height: 1.55;
+    font-size: 0.56rem;
+    letter-spacing: 0.07em;
+    line-height: 1.35;
   }
   .hero-showreel-label {
     font-size: 0.52rem;

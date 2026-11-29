@@ -198,7 +198,7 @@ function initGSAP() {
   // ── Reduced motion: no animation, just show content ──
   mm.add('(prefers-reduced-motion: reduce)', () => {
     // Make everything visible immediately
-    gsap.set('.hero-bg, .hero-glow, .hero-grid, .hero-texture, .hero-orbit, .hero-portrait, .hero-word-creative, .hero-word-director, .hero-tagline-sub, .hero-btn-showreel, .hero-side, .hero-bottom', {
+    gsap.set('.hero-bg, .hero-glow, .hero-grid, .hero-texture, .hero-orbit, .hero-portrait, .hero-word-creative, .hero-word-director, .hero-tagline-sub, .hero-side, .hero-bottom', {
       visibility: 'visible',
       opacity: 1
     });
@@ -269,11 +269,10 @@ function initHeroTimeline() {
     ease: 'power3.out'
   }, '-=0.8')
 
-  .from('.hero-tagline-sub, .hero-btn-showreel', {
+  .from('.hero-tagline-sub', {
     opacity: 0,
     y: 16,
     duration: 0.8,
-    stagger: 0.1,
     ease: 'power2.out'
   }, '-=0.6')
 
