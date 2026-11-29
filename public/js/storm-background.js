@@ -204,6 +204,9 @@
     var host = options.container || null;
     var fullPage = !host;
     var auto = options.autoStrikes !== false;
+    var idleMs = options.idleMs != null ? options.idleMs : CONFIG.idleMs;
+    var autoMinMs = options.autoMinMs != null ? options.autoMinMs : CONFIG.autoMinMs;
+    var autoMaxMs = options.autoMaxMs != null ? options.autoMaxMs : CONFIG.autoMaxMs;
     var interactive = options.interactive !== false;
     var rainDesktopCount = options.rainDesktop != null ? options.rainDesktop : CONFIG.rainDesktop;
     var rainMobileCount = options.rainMobile != null ? options.rainMobile : CONFIG.rainMobile;
@@ -350,7 +353,7 @@
       if (pending && now - lastFlashAt >= CONFIG.minFlashGapMs) {
         fireStrike(pending.x, pending.y, now); pending = null;
       }
-      if (!auto || now - lastActivity < CONFIG.idleMs) return;
+      if (!auto || now - lastActivity < idleMs) return;
       if (sheetAt !== null && now >= sheetAt) { sheet(); sheetAt = null; }
       var first = nextAutoAt === null;
       if (!first && now < nextAutoAt) return;
@@ -358,7 +361,7 @@
       if (first && aim) fireStrike(aim.x, aim.y, now); // first idle strike lands on the pointer
       else fireStrike(rand(0.08, 0.92) * W, rand(0.5, 0.94) * H, now);
       aim = null;
-      var gap = rand(CONFIG.autoMinMs, CONFIG.autoMaxMs);
+      var gap = rand(autoMinMs, autoMaxMs);
       nextAutoAt = now + gap;
       var room = gap - 2 * CONFIG.minFlashGapMs;
       sheetAt = room > 0 && Math.random() < CONFIG.sheetChance

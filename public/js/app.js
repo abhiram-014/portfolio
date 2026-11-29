@@ -148,29 +148,26 @@ function initStormBackground() {
   stormInstance = StormBackground.init({
     container: hero,
     zIndex: 0,
-    autoStrikes: false,
+    autoStrikes: true,
+    idleMs: 700,
+    autoMinMs: 1300,
+    autoMaxMs: 2600,
     rainDesktop: 0,
     rainMobile: 0,
-    interactive: false
+    ignoreSelector: 'a, button, nav'
   });
 
   // Expose for debugging/verification
   window.storm = stormInstance;
 
-  // One controlled cinematic lightning moment near the headline area (slightly away from face)
+  // Trigger an immediate opening strike so there is no initial delay
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!prefersReducedMotion) {
-    setTimeout(() => {
+    requestAnimationFrame(() => {
       if (!stormInstance) return;
       const rect = hero.getBoundingClientRect();
-      const targetX = rect.width * 0.78;
-      const targetY = rect.height * 0.74;
-      stormInstance.strike(targetX, targetY);
-      // After the 0.75s bolt envelope + fade completes, pause the loop so it stays calm and dark
-      setTimeout(() => {
-        if (stormInstance) stormInstance.pause();
-      }, 950);
-    }, 1500);
+      stormInstance.strike(rect.width * 0.78, rect.height * 0.72);
+    });
   }
 }
 
@@ -224,35 +221,37 @@ function initHeroTimeline() {
   // Layer 1: Background illumination & texture
   tl.from('.hero-bg', {
     opacity: 0,
-    duration: 1.2,
+    duration: 0.9,
     ease: 'power2.inOut'
   })
   .from('.hero-glow', {
     scale: 0.85,
     opacity: 0,
-    duration: 1.3,
+    duration: 1.0,
     ease: 'power2.out'
   }, '<0.1')
   .from('.hero-grid, .hero-texture', {
     opacity: 0,
-    duration: 1.2,
+    duration: 1.0,
     ease: 'power2.out'
   }, '<0.1')
-  .from('.hero-orbit', {
-    opacity: 0,
-    scale: 0.9,
-    duration: 1.4,
-    ease: 'power2.out'
-  }, '<0.2')
 
-  // Layer 2: Central portrait (fade & slight rise, mask fade is always active)
+  // Layer 2: Central portrait animates in FIRST
   .from('.hero-portrait', {
     opacity: 0,
-    y: 40,
+    y: 36,
     scale: 0.96,
-    duration: 1.3,
+    duration: 1.15,
     ease: 'power3.out'
-  }, '-=0.8')
+  }, '<0.15')
+
+  // Layer 3: Orbiting typography animates in NEXT (after portrait)
+  .from('.hero-orbit', {
+    opacity: 0,
+    scale: 0.94,
+    duration: 1.3,
+    ease: 'power2.out'
+  }, '>-0.25')
 
   // Layer 3: Foreground typography (IN FRONT of portrait)
   .from('.hero-word-creative', {
@@ -310,12 +309,12 @@ function initHeroTimeline() {
 ═══════════════════════════════════════════ */
 function initOrbitAnimation() {
   const rings = [
-    { selector: '.orbit-ring-1', dir: 360, duration: 100 },
-    { selector: '.orbit-ring-2', dir: -360, duration: 85 },
-    { selector: '.orbit-ring-3', dir: 360, duration: 70 },
-    { selector: '.orbit-ring-4', dir: -360, duration: 60 },
-    { selector: '.orbit-ring-5', dir: 360, duration: 50 },
-    { selector: '.orbit-ring-6', dir: -360, duration: 40 }
+    { selector: '.orbit-ring-1', dir: 360, duration: 220 },
+    { selector: '.orbit-ring-2', dir: -360, duration: 190 },
+    { selector: '.orbit-ring-3', dir: 360, duration: 160 },
+    { selector: '.orbit-ring-4', dir: -360, duration: 135 },
+    { selector: '.orbit-ring-5', dir: 360, duration: 110 },
+    { selector: '.orbit-ring-6', dir: -360, duration: 90 }
   ];
 
   rings.forEach(({ selector, dir, duration }) => {
