@@ -273,8 +273,10 @@ nav.scrolled {
 }
 
 /* ═══════════════════════════════════════════
-   HERO SECTION — CINEMATIC RED & BLACK
+   HERO SECTION — CINEMATIC RED & BLACK + STORM
    Final Reference Recreation:
+   - WebGL storm clouds + lightning + rain (behind everything)
+   - Red-tinted gradient overlay on top of storm
    - Strong red radial illumination
    - Centered low-poly portrait with smooth bottom gradient fade
    - Foreground solid white CREATIVE & red italic DIRECTOR
@@ -296,16 +298,22 @@ nav.scrolled {
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  background: var(--hero-black);
+  background: #06070d; /* Storm base colour as fallback */
+  isolation: isolate;
 }
 
-/* Layer 1: Red-to-black cinematic gradient background */
+/* ── Storm background layer (z-index 0, injected by StormBackground.init) ── */
+/* The storm .storm-bg container is inserted as first child of .hero
+   with position:absolute and z-index:0.
+   Its internal canvases automatically fill the hero section. */
+
+/* Layer 1: Subtle red radial ambient overlay ABOVE the storm (lets clouds & lightning shine through) */
 .hero-bg {
   position: absolute;
   inset: 0;
   z-index: 1;
   background:
-    radial-gradient(ellipse 70% 60% at 50% 42%, #51080D 0%, #090607 65%, #050505 100%);
+    radial-gradient(ellipse 65% 55% at 50% 42%, rgba(162, 14, 25, 0.22) 0%, rgba(81, 8, 13, 0.10) 45%, transparent 75%);
   pointer-events: none;
 }
 
@@ -318,7 +326,7 @@ nav.scrolled {
   width: clamp(420px, 52vw, 780px);
   height: clamp(420px, 52vw, 780px);
   border-radius: 50%;
-  background: radial-gradient(circle at center, rgba(227, 38, 54, 0.55) 0%, rgba(162, 14, 25, 0.32) 40%, rgba(81, 8, 13, 0.15) 65%, transparent 80%);
+  background: radial-gradient(circle at center, rgba(227, 38, 54, 0.45) 0%, rgba(162, 14, 25, 0.25) 40%, rgba(81, 8, 13, 0.12) 65%, transparent 80%);
   filter: blur(50px);
   pointer-events: none;
 }
@@ -361,6 +369,37 @@ nav.scrolled {
     linear-gradient(to bottom, transparent 70%, #050505 100%);
   pointer-events: none;
 }
+
+/* ── Storm pause/resume toggle ── */
+.hero-storm-toggle {
+  position: absolute;
+  bottom: 1.8rem;
+  left: var(--pad);
+  z-index: 9;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(5, 5, 5, 0.45);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(245, 242, 240, 0.12);
+  border-radius: 50%;
+  color: rgba(245, 242, 240, 0.5);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  padding: 0;
+}
+
+.hero-storm-toggle:hover {
+  color: rgba(245, 242, 240, 0.9);
+  border-color: rgba(245, 242, 240, 0.3);
+  background: rgba(5, 5, 5, 0.65);
+}
+
+.hero-storm-toggle[data-paused="true"] .storm-icon-pause { display: none; }
+.hero-storm-toggle[data-paused="true"] .storm-icon-play { display: block !important; }
 
 /* Floating labels — hidden */
 .hero-floats { display: none; }
@@ -2088,6 +2127,11 @@ footer {
   .hero-showreel-label {
     font-size: 0.52rem;
     letter-spacing: 0.16em;
+  }
+  .hero-storm-toggle {
+    bottom: 1.4rem;
+    width: 28px;
+    height: 28px;
   }
   .nc-grid, .proc-grid {
     grid-template-columns: minmax(0, 1fr);
