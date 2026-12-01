@@ -225,8 +225,8 @@ function initHeroTimeline() {
     { opacity: 1, duration: 0.65, ease: 'power2.out' }
   )
   .fromTo('.hero-glow',
-    { scale: 0.9, opacity: 0 },
-    { scale: 1, opacity: 1, duration: 0.75, ease: 'power2.out' },
+    { opacity: 0 },
+    { opacity: 1, duration: 0.75, ease: 'power2.out' },
     '<0.05'
   )
   .fromTo('.hero-grid, .hero-texture',

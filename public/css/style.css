@@ -323,29 +323,34 @@ nav.scrolled {
   isolation: isolate;
 }
 
-/* Layer 1: Restrained black-and-dark-crimson atmospheric overlay ABOVE the storm */
+/* Layer 1: Predominantly near-black cinematic atmosphere with uneven burgundy depth */
 .hero-bg {
   position: absolute;
   inset: 0;
   z-index: 1;
   background:
-    radial-gradient(ellipse 40% 44% at 18% 52%, rgba(48, 8, 15, 0.16) 0%, rgba(25, 6, 9, 0.07) 55%, transparent 85%),
-    radial-gradient(ellipse 40% 44% at 82% 52%, rgba(48, 8, 15, 0.16) 0%, rgba(25, 6, 9, 0.07) 55%, transparent 85%),
-    radial-gradient(ellipse 84% 58% at 50% 48%, rgba(74, 11, 22, 0.24) 0%, rgba(48, 8, 15, 0.15) 34%, rgba(25, 6, 9, 0.08) 58%, transparent 100%);
+    radial-gradient(ellipse 52% 38% at 20% 34%, rgba(48, 8, 15, 0.20) 0%, rgba(25, 6, 9, 0.09) 48%, transparent 82%),
+    radial-gradient(ellipse 46% 42% at 79% 68%, rgba(58, 9, 18, 0.18) 0%, rgba(25, 6, 9, 0.08) 50%, transparent 84%),
+    radial-gradient(ellipse 36% 28% at 74% 21%, rgba(36, 7, 12, 0.14) 0%, transparent 76%);
   pointer-events: none;
 }
 
-/* Subtle red illumination behind portrait & circular typography (reduced haze) */
+/* Slow-drifting irregular burgundy cloud patches (no centered spotlight or blur halo) */
+@keyframes heroAtmosDrift {
+  0%   { transform: translate3d(-1.8%, -1.2%, 0) scale(1); }
+  50%  { transform: translate3d(1.6%, 1.4%, 0) scale(1.03); }
+  100% { transform: translate3d(-0.8%, 1.8%, 0) scale(1.01); }
+}
+
 .hero-glow {
   position: absolute;
-  top: 44%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: clamp(460px, 56vw, 820px);
-  height: clamp(440px, 52vw, 760px);
-  border-radius: 50%;
-  background: radial-gradient(circle at center, rgba(101, 16, 29, 0.30) 0%, rgba(74, 11, 22, 0.18) 38%, rgba(48, 8, 15, 0.08) 64%, transparent 82%);
-  filter: blur(55px);
+  inset: -12%;
+  background:
+    radial-gradient(ellipse 38% 30% at 26% 64%, rgba(62, 10, 19, 0.16) 0%, rgba(32, 6, 11, 0.06) 52%, transparent 82%),
+    radial-gradient(ellipse 34% 44% at 71% 38%, rgba(52, 9, 17, 0.14) 0%, rgba(25, 6, 9, 0.05) 54%, transparent 84%),
+    radial-gradient(ellipse 42% 26% at 43% 84%, rgba(44, 8, 14, 0.12) 0%, transparent 78%);
+  will-change: transform, opacity;
+  animation: heroAtmosDrift 54s ease-in-out infinite alternate;
   pointer-events: none;
 }
 
@@ -2285,6 +2290,7 @@ footer {
     transform: none !important;
   }
   .orbit-ring,
+  .hero-glow,
   .mq-track {
     animation: none !important;
   }
