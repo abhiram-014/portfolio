@@ -214,120 +214,91 @@ function initHeroTimeline() {
   const tl = gsap.timeline({
     defaults: {
       ease: 'power3.out',
-      duration: 1
+      duration: 0.75,
+      force3D: true
     }
   });
 
   // Layer 1: Background illumination & texture
-  tl.from('.hero-bg', {
-    opacity: 0,
-    duration: 0.9,
-    ease: 'power2.inOut'
-  })
-  .from('.hero-glow', {
-    scale: 0.85,
-    opacity: 0,
-    duration: 1.0,
-    ease: 'power2.out'
-  }, '<0.1')
-  .from('.hero-grid, .hero-texture', {
-    opacity: 0,
-    duration: 1.0,
-    ease: 'power2.out'
-  }, '<0.1')
+  tl.fromTo('.hero-bg',
+    { opacity: 0 },
+    { opacity: 1, duration: 0.65, ease: 'power2.out' }
+  )
+  .fromTo('.hero-glow',
+    { scale: 0.9, opacity: 0 },
+    { scale: 1, opacity: 1, duration: 0.75, ease: 'power2.out' },
+    '<0.05'
+  )
+  .fromTo('.hero-grid, .hero-texture',
+    { opacity: 0 },
+    { opacity: 1, duration: 0.75, ease: 'power2.out' },
+    '<0.05'
+  )
 
   // Layer 2: Central portrait animates in FIRST
-  .from('.hero-portrait', {
-    opacity: 0,
-    y: 36,
-    scale: 0.96,
-    duration: 1.15,
-    ease: 'power3.out'
-  }, '<0.15')
+  .fromTo('.hero-portrait',
+    { opacity: 0, y: 28, scale: 0.97 },
+    { opacity: 1, y: 0, scale: 1, duration: 0.85, ease: 'power3.out' },
+    '<0.06'
+  )
 
-  // Layer 3: Orbiting typography animates in NEXT (after portrait)
-  .from('.hero-orbit', {
-    opacity: 0,
-    scale: 0.94,
-    duration: 1.3,
-    ease: 'power2.out'
-  }, '>-0.25')
+  // Layer 3: Orbiting typography animates in NEXT (after portrait leads in)
+  .fromTo('.hero-orbit',
+    { opacity: 0, scale: 0.95 },
+    { opacity: 1, scale: 1, duration: 0.9, ease: 'power2.out' },
+    '<0.32'
+  )
 
   // Layer 3: Foreground typography (IN FRONT of portrait)
-  .from('.hero-word-creative', {
-    opacity: 0,
-    y: 35,
-    duration: 1.1,
-    ease: 'power3.out'
-  }, '-=0.9')
+  .fromTo('.hero-word-creative',
+    { opacity: 0, y: 26 },
+    { opacity: 1, y: 0, duration: 0.75, ease: 'power3.out' },
+    '<0.12'
+  )
 
-  .from('.hero-word-director', {
-    opacity: 0,
-    y: 30,
-    duration: 1.1,
-    ease: 'power3.out'
-  }, '-=0.8')
+  .fromTo('.hero-word-director',
+    { opacity: 0, y: 22 },
+    { opacity: 1, y: 0, duration: 0.75, ease: 'power3.out' },
+    '<0.12'
+  )
 
-  .from('.hero-tagline-sub', {
-    opacity: 0,
-    y: 16,
-    duration: 0.8,
-    ease: 'power2.out'
-  }, '-=0.6')
+  .fromTo('.hero-tagline-sub',
+    { opacity: 0, y: 12 },
+    { opacity: 1, y: 0, duration: 0.65, ease: 'power2.out' },
+    '<0.16'
+  )
 
   // Layer 4: Symmetrical side labels
-  .from('.hero-side-left', {
-    opacity: 0,
-    x: -25,
-    duration: 0.8
-  }, '-=0.5')
-  .from('.hero-side-right', {
-    opacity: 0,
-    x: 25,
-    duration: 0.8
-  }, '<')
+  .fromTo('.hero-side-left',
+    { opacity: 0, x: -20 },
+    { opacity: 1, x: 0, duration: 0.65, ease: 'power3.out' },
+    '<0.05'
+  )
+  .fromTo('.hero-side-right',
+    { opacity: 0, x: 20 },
+    { opacity: 1, x: 0, duration: 0.65, ease: 'power3.out' },
+    '<'
+  )
 
   // Layer 5: Bottom CTA & scroll
-  .from('.hero-bottom', {
-    opacity: 0,
-    y: 20,
-    duration: 0.8
-  }, '-=0.4');
+  .fromTo('.hero-bottom',
+    { opacity: 0, y: 14 },
+    { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out' },
+    '<0.1'
+  );
 }
 
 /* ═══════════════════════════════════════════
    TYPOGRAPHIC ORBIT ANIMATION (SIX CONCENTRIC RINGS)
-   Alternating independent continuous rotations:
-   - Ring 1 (Outer): Clockwise (100s)
-   - Ring 2: Anticlockwise (85s)
-   - Ring 3: Clockwise (70s)
-   - Ring 4: Anticlockwise (60s)
-   - Ring 5: Clockwise (50s)
-   - Ring 6 (Inner): Anticlockwise (40s)
-   Per gsap-performance: only transforms,
-   independent tweens, no layout recalculations
+   Driven by GPU-composited CSS @keyframes (orbitRotateCW / orbitRotateCCW)
+   in style.css so continuous rotation runs smoothly off the main thread
+   without SVG transform attribute jitter.
+   Durations: 115s / 100s / 88s / 76s / 64s / 54s
 ═══════════════════════════════════════════ */
 function initOrbitAnimation() {
-  const rings = [
-    { selector: '.orbit-ring-1', dir: 360, duration: 220 },
-    { selector: '.orbit-ring-2', dir: -360, duration: 190 },
-    { selector: '.orbit-ring-3', dir: 360, duration: 160 },
-    { selector: '.orbit-ring-4', dir: -360, duration: 135 },
-    { selector: '.orbit-ring-5', dir: 360, duration: 110 },
-    { selector: '.orbit-ring-6', dir: -360, duration: 90 }
-  ];
-
-  rings.forEach(({ selector, dir, duration }) => {
-    const el = document.querySelector(selector);
-    if (el) {
-      gsap.to(el, {
-        rotation: dir,
-        duration: duration,
-        ease: 'none',
-        repeat: -1,
-        svgOrigin: '500 500'
-      });
-    }
+  const rings = document.querySelectorAll('.orbit-ring');
+  rings.forEach((el) => {
+    el.style.animationPlayState = 'running';
   });
 }
 
